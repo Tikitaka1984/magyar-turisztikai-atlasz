@@ -926,11 +926,14 @@ function _lekerFokep(nyelv,cim,meret){
   return fetchTimeout(url).then(r=>r.ok?r.json():null).then(d=>{
     const pages=d?.query?.pages;
     if(!pages)return null;
-    return Object.values(pages)[0]?.thumbnail?.source||null;
+    const src=Object.values(pages)[0]?.thumbnail?.source||null;
+    /* A kijelölt főkép is lehet térkép/logó/montázs: ilyenkor lépjen tovább a lánc */
+    if(src&&_kizart.test(decodeURIComponent(src)))return null;
+    return src;
   }).catch(()=>null);
 }
 /* 3-4. szint: a szócikk összes képe, az első valódi fotó kiválasztva */
-const _kizart=/(\.svg|flag|coat|wappen|cimer|címer|locator|location|map_|_map|térkép|terkep|icon|logo|symbol|seal|disambig|commons-logo|wiki|edit-|ambox|question_|red_pog|pog\.|crystal|nuvola|gnome-|emblem|star_|arms)/i;
+const _kizart=/(\.svg|\.pdf|flag|coat|wappen|cimer|címer|locator|location|map_|_map|térkép|terkep|icon|logo|symbol|seal|disambig|commons-logo|wiki|edit-|ambox|question_|red_pog|pog\.|crystal|nuvola|gnome-|emblem|star_|arms|montage|montázs|oklevél|oklevel|certificate|város_háza|városháza|varoshaza|town_hall|polgármesteri_hivatal)/i;
 function _lekerBarmiKep(nyelv,cim,meret){
   const url='https://'+nyelv+'.wikipedia.org/w/api.php?action=query&generator=images&titles='+encodeURIComponent(cim)+'&gimlimit=20&prop=imageinfo&iiprop=url&iiurlwidth='+meret+'&redirects=1&format=json&origin=*';
   return fetchTimeout(url).then(r=>r.ok?r.json():null).then(d=>{
