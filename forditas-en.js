@@ -1157,8 +1157,8 @@ const EN_TRANSLATIONS = {
     },
     "222": {
       "nev": "Keszthely – Town Centre and Beach",
-      "rovid": "The largest town on Lake Balaton, with a Baroque centre and the lake’s most beautiful beach.",
-      "reszletes": "Keszthely lies at the westernmost tip of Lake Balaton and has nearly 20,000 inhabitants. It is the largest settlement on the lake and one of its most important tourist centres. The town has an elegant Baroque centre dominated by Festetics Palace and its church; cafés, restaurants and shops selling folk handicrafts line Fő utca. Helikon Beach is one of the most beautiful beaches on Lake Balaton, with excellent facilities and the lake’s shallow, rapidly warming water. Keszthely is also the informal gateway to Balaton Uplands National Park, where Kis-Balaton and the mouth of the Zala form a valuable nature conservation area. Keszthely welcomes tourists throughout the year: Festetics Palace is also open in winter, while the Helikon Library is one of Hungary’s most beautiful palace libraries.",
+      "rovid": "A major visitor destination in the western Lake Balaton basin, with a Baroque town centre and lakeside beaches.",
+      "reszletes": "Keszthely lies at the western end of Lake Balaton and is a major visitor destination in the area. The main square and Fő utca are highlights of the historic town centre, while Festetics Palace and the Helikon Library are prominent cultural attractions. The lakeshore has a promenade, a harbour and several bathing areas, including the Town Beach and Helikon Beach. The palace and museums give visitors reasons to come outside the bathing season. A visit to the waterfront can also be combined with a trip to nearby Kis-Balaton (Little Balaton).",
       "info": {
         "megkozelites": "Keszthely is served by direct trains on the Budapest–Keszthely railway line and can also be reached by car by turning off the M7 motorway."
       }
