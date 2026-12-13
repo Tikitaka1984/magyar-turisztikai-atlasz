@@ -693,6 +693,24 @@ function handleModalFocusTrap(event){
   }
 }
 
+function kepJovairas(foto){
+  if(!foto)return '';
+  const sor=document.createElement('div');
+  sor.className='modal-forras';
+  const en=getLang()==='en';
+  sor.append((en?foto.en:foto.hu)+' · '+foto.szerzo+' · ');
+  function link(szoveg,url){
+    const elem=document.createElement('a');
+    elem.textContent=szoveg;
+    elem.href=url;
+    elem.target='_blank';
+    elem.rel='noopener noreferrer';
+    return elem;
+  }
+  sor.append(link(foto.licenc,foto.licencUrl),' · ',link(foto.cim+' (Wikimedia Commons)',foto.forras));
+  return sor.outerHTML;
+}
+
 function openModal(id){
   const l=LATV.find(x=>x.id===id);if(!l)return;
   const pi=l.info||{};
@@ -711,7 +729,8 @@ function openModal(id){
       </div>
       <p class="modal-leiras">${l.reszletes}</p>
       ${rows?`<div class="modal-info">${rows}</div>`:''}
-      <div class="modal-forras"><strong>${getLang()==='en'?'Source:':'Forrás:'}</strong> ${(l.forras||[]).join(' · ')} · ${getLang()==='en'?'Images: Wikimedia Commons, subject to the licence terms of each image.':'Képek: Wikimedia Commons, képenkénti licencfeltételek szerint.'}</div>
+      <div class="modal-forras"><strong>${getLang()==='en'?'Source:':'Forrás:'}</strong> ${(l.forras||[]).join(' · ')}${l.foto?'':` · ${getLang()==='en'?'Images: Wikimedia Commons, subject to the licence terms of each image.':'Képek: Wikimedia Commons, képenkénti licencfeltételek szerint.'}`}</div>
+      ${kepJovairas(l.foto)}
     </div>`;
   const modal=document.getElementById('modal');
   const dialog=modal.querySelector('.modal');
@@ -735,7 +754,7 @@ function openModal(id){
 function kepetMutat(l, elem, meret) {
   if(!elem)return;
   elem.dataset.placeholder = `<span class="${meret>400?'modal':'card'}-ph-ikon">${ikonOf(l)}</span>`;
-  elem.dataset.alt = getLang()==='en'?`Image of ${l.nev}`:l.nev + ' képe';
+  elem.dataset.alt = l.foto ? (getLang()==='en'?l.foto.en:l.foto.hu) : (getLang()==='en'?`Image of ${l.nev}`:l.nev + ' képe');
   if (l.kep_sajat && l.kep_sajat.trim()) {
     _kepBetoltIndit(elem);
     const img = document.createElement('img');
@@ -744,7 +763,7 @@ function kepetMutat(l, elem, meret) {
     img.loading = 'lazy';
     img.onload = () => _kepBetoltVege(elem);
     img.onerror = () => _kepHibaPlaceholder(elem);
-    img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block';
+    img.style.cssText = 'width:100%;height:100%;object-fit:'+(l.foto&&meret>400?'contain':'cover')+';display:block';
     elem.querySelectorAll('img').forEach(i=>i.remove());
     elem.appendChild(img);
   } else if (l.kep) {
