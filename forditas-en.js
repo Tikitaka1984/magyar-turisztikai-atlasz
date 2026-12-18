@@ -1406,6 +1406,556 @@ const EN_TRANSLATIONS = {
       "info": {
         "megkozelites": "Szenna can be reached from Kaposvár by car or bus; the open-air museum is located in the centre of the village beside the Reformed church."
       }
+    },
+    "233": {
+      "nev": "Hollókő Castle",
+      "rovid": "A 13th-century castle above the Palóc village, whose legend gave the settlement its name.",
+      "reszletes": "The castle towering above the old village of Hollókő was built in the 13th century. The legend attached to it gave the village its name (holló = raven, kő = stone). A nature trail leads up to the castle from the village, so the old village and the castle can be explored together on one excursion."
+    },
+    "234": {
+      "nev": "Szécsény Franciscan Friary and Leaning Fire Tower",
+      "rovid": "A Franciscan church and friary of Gothic origin with a rich library, near the town’s leaning fire tower.",
+      "reszletes": "The Franciscan church and friary in Szécsény is an ensemble of Gothic origin, built on the basis of a 14th-century papal permission. Ferenc Rákóczi II also stayed within its walls, and the friary preserves a rich library. The town’s other characteristic sight is the leaning fire tower, built in the 18th century."
+    },
+    "235": {
+      "nev": "Balassagyarmat – Palóc Museum and County Hall",
+      "rovid": "A museum of Palóc traditions in the centre of Balassagyarmat, the “bravest town”.",
+      "reszletes": "The Palóc Museum presents the traditions, costumes and everyday life of the Palóc people. Imre Madách and Kálmán Mikszáth both once worked in the town’s Neoclassical County Hall. Balassagyarmat received the title Civitas Fortissima (“the bravest town”) for its resistance to the Czechoslovak occupation of 1919, and its Jewish cemetery preserves the memory of the town’s large Jewish community."
+    },
+    "236": {
+      "nev": "Ipolytarnóc Fossils",
+      "rovid": "Footprints and petrified trees some 23–17 million years old – a “prehistoric Pompeii”.",
+      "reszletes": "This nature reserve displays animal footprints, petrified tree trunks and plant impressions that are some 23–17 million years old. Volcanic ash rapidly buried the former riverbank, which is why the site is also called a “prehistoric Pompeii”. It received the European Diploma in 1995 and is the gateway to the Novohrad–Nógrád UNESCO Global Geopark."
+    },
+    "237": {
+      "nev": "Somoskőújfalu – Basalt Organ",
+      "rovid": "A nature trail to striking columnar basalt formations, with Somoskő Castle across the border.",
+      "reszletes": "Next to Salgótarján, the basalt-organ nature trail presents spectacular columnar formations of volcanic rock. Somoskő Castle stands just across the border in Slovakia. The area is a popular destination for visitors interested in the region’s volcanic past and the castles of Nógrád."
+    },
+    "238": {
+      "nev": "Csesztve – Madách Memorial Museum",
+      "rovid": "The former home of Imre Madách and Hungary’s only Madách memorial museum.",
+      "reszletes": "Imre Madách lived in Csesztve between 1844 and 1853. The memorial museum is Hungary’s only Madách memorial site, presenting the poet’s life and the genesis of his drama The Tragedy of Man."
+    },
+    "239": {
+      "nev": "Pásztó Cistercian Abbey",
+      "rovid": "The Cistercian abbey founded by King Béla III in 1190, now home to the Pásztó Museum.",
+      "reszletes": "On the site of an earlier Benedictine monastery, King Béla III founded a Cistercian abbey in Pásztó in 1190. The abbey church shows both Gothic and Baroque features, and the monastery building now houses the Pásztó Museum."
+    },
+    "240": {
+      "nev": "Tar – St Michael’s Church",
+      "rovid": "A fortified 13th-century church with medieval fresco fragments, linked to the knight Lőrinc Tari.",
+      "reszletes": "The fortified 13th-century Church of St Michael preserves fragments of medieval frescoes. It was remodelled by Lőrinc Tari, a knight of King Sigismund; in 1411 Lőrinc made a pilgrimage to St Patrick’s Purgatory in Ireland, and a medieval account of his journey survives."
+    },
+    "241": {
+      "nev": "Gyöngyös – St Bartholomew’s and Franciscan Churches",
+      "rovid": "The town’s Gothic parish church and the Franciscan church where Vak Bottyán is buried.",
+      "reszletes": "St Bartholomew’s Church is a Gothic parish church built in the mid-14th century and stands at the heart of Gyöngyös. The Franciscan church is the resting place of the kuruc general János Bottyán (“Blind Bottyán”), who died of plague in 1709; the Franciscan friary preserves a rich ecclesiastical collection and library."
+    },
+    "242": {
+      "nev": "Mátra Museum",
+      "rovid": "A museum in the Orczy Mansion with mineralogical, natural-history and hunting exhibitions.",
+      "reszletes": "Housed in the Orczy Mansion in Gyöngyös, the Mátra Museum presents the treasures of the Mátra Mountains and the town through mineralogical, natural-history, hunting and local-history exhibitions."
+    },
+    "243": {
+      "nev": "Mátrafüred and Sástó",
+      "rovid": "A climatic health resort and one of Hungary’s highest-lying lakes on the southern slopes of the Mátra.",
+      "reszletes": "Mátrafüred is a climatic health resort that can also be reached from Gyöngyös by narrow-gauge railway. Nearby Sástó, lying at about 500 metres, is described in the textbook as Hungary’s highest-lying lake; it offers a campsite, a lookout tower, boating and a nature trail."
+    },
+    "244": {
+      "nev": "Piszkéstető Observatory",
+      "rovid": "An academic observatory in the High Mátra, open to visitors by prior arrangement.",
+      "reszletes": "The academic observatory at Piszkéstető in the High Mátra can be visited by prior arrangement. The surrounding villages of Mátraszentimre, Mátraszentistván and Mátraszentlászló are among Hungary’s highest-lying settlements and serve as holiday resorts in summer and ski areas in winter."
+    },
+    "245": {
+      "nev": "Parádsasvár – Károlyi Mansion",
+      "rovid": "The mansion of the Counts Károlyi in Parádsasvár, now a hotel.",
+      "reszletes": "The mansion in Parádsasvár belonged to the Counts Károlyi, who also shaped the character of Parád and its surroundings. It now operates as a hotel and is a characteristic aristocratic monument of the northern Mátra."
+    },
+    "246": {
+      "nev": "Parád – Carriage Museum and Parádfürdő",
+      "rovid": "A museum of Hungarian carriage-making and the spa of Parádfürdő, known for its mineral spring.",
+      "reszletes": "The Carriage Museum in Parád presents the heritage of Hungarian carriage-making and carriage driving. Parádfürdő, administratively part of Parád, is known for its carbonated mineral spring and mineral water, while the Palóc country house preserves folk traditions."
+    },
+    "247": {
+      "nev": "Recsk National Memorial Park",
+      "rovid": "The memorial site of the Recsk forced-labour camp, which operated from 1950 to 1953.",
+      "reszletes": "The National Memorial Park preserves the memory of the Recsk forced-labour camp, which operated between 1950 and 1953. Ore and precious-metal mining once took place around Recsk but has since ceased; a village heritage house can also be visited."
+    },
+    "248": {
+      "nev": "Noszvaj – De la Motte Mansion",
+      "rovid": "A late Baroque Zopf-style mansion with Rococo murals and an English garden.",
+      "reszletes": "Built by the Szepessy family between 1774 and 1778, this late Baroque mansion in the Zopf style stands near Eger. Its rooms are decorated with Rococo murals, and it is surrounded by an English landscape garden."
+    },
+    "249": {
+      "nev": "Bükkszék – Salvus Spa",
+      "rovid": "A spa known for its Salvus medicinal water.",
+      "reszletes": "Bükkszék is known for its Salvus medicinal water and the spa built on it. The spa is a popular health-tourism destination in the area."
+    },
+    "250": {
+      "nev": "Szilvásvárad Lipizzaner Stud",
+      "rovid": "The centre of Lipizzaner breeding in Hungary, with an equestrian stadium and riding halls.",
+      "reszletes": "Szilvásvárad is the centre of Lipizzaner horse breeding in Hungary. Besides the stud, an equestrian stadium and riding halls welcome those interested in equestrian sport and carriage driving; the village is also the gateway to the Szalajka Valley."
+    },
+    "251": {
+      "nev": "Feldebrő Crypt",
+      "rovid": "A crypt built in the first third of the 11th century, one of Hungary’s earliest Christian monuments.",
+      "reszletes": "The crypt in Feldebrő was built in the first third of the 11th century and was probably the burial church of the Aba clan. With its wall paintings, it is one of the earliest Christian monuments in Hungary."
+    },
+    "252": {
+      "nev": "Eger Cathedral",
+      "rovid": "A Neoclassical basilica designed by József Hild, one of Hungary’s largest churches.",
+      "reszletes": "Eger Cathedral was built in the Neoclassical style to designs by József Hild between 1831 and 1837. Owing to its monumental size, it is one of the largest churches in Hungary and a defining building of the town’s Baroque centre."
+    },
+    "253": {
+      "nev": "Eger Lyceum and Specula",
+      "rovid": "Bishop Károly Eszterházy’s 18th-century Lyceum with an observatory and Camera Obscura.",
+      "reszletes": "The Lyceum was built in the 18th century by Bishop Károly Eszterházy and today houses the Eszterházy Károly Catholic University. Its tower contains the Specula, an observatory established in 1776 with the involvement of Maximilian Hell. Visitors can see the Astronomy Museum, the Camera Obscura and the Magic Tower."
+    },
+    "254": {
+      "nev": "Géza Gárdonyi Memorial House",
+      "rovid": "The Eger home of the author of Eclipse of the Crescent Moon, now a memorial museum.",
+      "reszletes": "Géza Gárdonyi, author of the novel Egri csillagok (Eclipse of the Crescent Moon), lived in Eger from 1897 until his death; his home is now a memorial museum. The writer’s grave lies in Eger Castle, by the Bebek Bastion."
+    },
+    "255": {
+      "nev": "Miskolc – Avas Hill",
+      "rovid": "A panoramic viewpoint above the city, with wine cellars on its slopes.",
+      "reszletes": "Avas is a hill rising above the centre of Miskolc that offers a fine panorama of the city. Wine cellars line its slopes, and the hill is a characteristic feature of the Miskolc cityscape."
+    },
+    "256": {
+      "nev": "Ottó Herman Museum",
+      "rovid": "The most important museum institution of Borsod-Abaúj-Zemplén County, in Miskolc.",
+      "reszletes": "The Ottó Herman Museum in Miskolc is the most important museum institution in the county. Its collections present the history, culture and natural heritage of the region."
+    },
+    "257": {
+      "nev": "Miskolc Orthodox Church",
+      "rovid": "A church famous for its remarkable iconostasis, preserving the traditions of the Greek Orthodox community.",
+      "reszletes": "The Orthodox church in Miskolc is renowned for its remarkable iconostasis. It preserves the traditions of the Greek Orthodox community that was once significant in the city."
+    },
+    "258": {
+      "nev": "Lillafüred Caves – Anna and St Stephen Caves",
+      "rovid": "The Anna Cave formed in calcareous tufa and the dripstone-rich St Stephen Cave.",
+      "reszletes": "Two show caves can be visited at Lillafüred. The Anna Cave formed in calcareous tufa precipitated from the spring water of the Szinva stream, which is unique even by world standards. The St Stephen Cave, rich in dripstones, enjoys special protection. Nearby is the Szinva Waterfall, one of the highest vertical waterfalls in Hungary."
+    },
+    "259": {
+      "nev": "Szeleta Cave",
+      "rovid": "Hungary’s most important prehistoric cave site, in the Bükk Mountains.",
+      "reszletes": "Opening near Lillafüred, the Szeleta Cave is Hungary’s most important prehistoric cave site. Its finds bear witness to the presence of early humans in the Bükk region."
+    },
+    "260": {
+      "nev": "Mezőkövesd – Zsóry Spa",
+      "rovid": "A thermal medicinal and open-air spa in Mezőkövesd.",
+      "reszletes": "The Zsóry Spa in Mezőkövesd is a thermal medicinal and open-air bath. Located at the heart of the Matyó region, it complements the town’s ethnographic attractions."
+    },
+    "261": {
+      "nev": "Edelény – L’Huillier–Coburg Mansion",
+      "rovid": "One of Hungary’s earliest and largest Baroque mansions, on an island in the River Bódva.",
+      "reszletes": "The mansion in Edelény is one of the earliest and largest Baroque mansions in Hungary and stands on an island in the River Bódva. It was built by Jean-François L’Huillier between 1716 and 1730, and its rooms are decorated with Rococo murals. In the 19th century it passed to the ducal house of Saxe-Coburg and Gotha."
+    },
+    "262": {
+      "nev": "Rudabánya Fossil Ape Site",
+      "rovid": "The site of Rudapithecus hungaricus, about ten million years old, in a former iron-ore mining area.",
+      "reszletes": "Rudabánya is where the remains of Rudapithecus hungaricus, a great ape some ten million years old, were discovered. The village is also known for its iron-ore mining tradition."
+    },
+    "263": {
+      "nev": "Szalonna – Árpád-era Church",
+      "rovid": "A church dating back to the Árpád era in the Bódva Valley.",
+      "reszletes": "The church of Szalonna, dating back to the Árpád era, is one of the medieval monuments of the Bódva Valley. Nearby small villages complement a visit: Izsófalva, birthplace of the sculptor Miklós Izsó, and Szendrő with its blue-dye house and galleried church."
+    },
+    "264": {
+      "nev": "Szerencs – Rákóczi Castle",
+      "rovid": "The former seat of the Rákóczi family, now a museum known for its postcard collection.",
+      "reszletes": "The castle in Szerencs was once the seat of the Rákóczi family and is now a museum known for its postcard collection. The town is also famous for its sugar factory, and its fortress-like Reformed church is a medieval monument."
+    },
+    "265": {
+      "nev": "Monok – Kossuth Memorial Exhibition",
+      "rovid": "The birthplace of Lajos Kossuth, with a memorial exhibition.",
+      "reszletes": "Monok is the birthplace of Lajos Kossuth. Its memorial exhibition commemorates this defining figure of the Reform Era and the Revolution and War of Independence of 1848–49."
+    },
+    "266": {
+      "nev": "Sátoraljaújhely – Magas Hill",
+      "rovid": "A ski slope, chairlift and lookout tower in the border town.",
+      "reszletes": "Magas Hill in Sátoraljaújhely offers a ski slope, a chairlift and a lookout tower. Part of the town has belonged to Slovakia since 1920. Tradition links the balcony of the Baroque town hall to the beginning of Lajos Kossuth’s career."
+    },
+    "267": {
+      "nev": "Széphalom – Kazinczy Memorial Site",
+      "rovid": "The memorial site, museum and grave of Ferenc Kazinczy, leader of the language reform.",
+      "reszletes": "Széphalom is the memorial site of Ferenc Kazinczy, with his museum and grave. Kazinczy was the leading figure of the Hungarian language reform, who served the development of national culture by renewing the literary language."
+    },
+    "268": {
+      "nev": "Sárospatak Reformed College",
+      "rovid": "The renowned school founded in 1531, where Comenius also taught.",
+      "reszletes": "The Sárospatak Reformed College was founded in 1531, and Comenius also taught within its walls. The school garden features a statue of wandering students recalling the college’s traditions."
+    },
+    "269": {
+      "nev": "Megyer Hill Tarn",
+      "rovid": "A small lake in a former millstone quarry near Sárospatak.",
+      "reszletes": "The tarn on Megyer Hill near Sárospatak is a small lake formed in a former millstone quarry and one of the popular natural sights of the Zemplén Mountains."
+    },
+    "270": {
+      "nev": "Füzérradvány – Károlyi Mansion",
+      "rovid": "The Károlyi family’s mansion with an English garden and exhibition in the Zemplén.",
+      "reszletes": "The Károlyi Mansion in Füzérradvány is surrounded by an English garden, and its rooms house an exhibition. Located in the northern Zemplén Mountains, it is a popular destination in the Hegyköz area together with nearby Füzér Castle."
+    },
+    "271": {
+      "nev": "Hollóháza Porcelain Museum",
+      "rovid": "A porcelain factory and museum at the end point of the National Blue Trail.",
+      "reszletes": "Hollóháza is known for its porcelain factory, based on local kaolin, and its porcelain museum. The village is also the end point of the National Blue Trail, which starts at Írott-kő."
+    },
+    "272": {
+      "nev": "Regéc Castle",
+      "rovid": "A castle in the Zemplén Mountains open to visitors, once owned by the Rákóczi family.",
+      "reszletes": "Regéc Castle is one of the castles in the Zemplén Mountains that can be visited; it once belonged to the Rákóczi family. Together with the castles of Füzér and Boldogkőváralja in the Hegyköz and Hernád Valley, it is an important stop of castle tourism in the region."
+    },
+    "273": {
+      "nev": "Boldogkő Castle",
+      "rovid": "A castle open to visitors on a rock above the Hernád Valley.",
+      "reszletes": "Boldogkő Castle is one of the castles in the Hernád Valley that can be visited. Alongside Füzér and Regéc, the castles of the Zemplén Mountains are key stops of castle tourism in the region."
+    },
+    "274": {
+      "nev": "Gönc – Hussite House",
+      "rovid": "A local-history collection featuring the Gönc barrel, the traditional measure of Aszú wine.",
+      "reszletes": "The local-history collection of the Hussite House in Gönc displays the Gönc barrel (136.6 litres), the traditional unit of measure for Tokaji Aszú. Gönc was the home of the pastor Gáspár Károli, translator of the Vizsoly Bible."
+    },
+    "275": {
+      "nev": "Vizsoly Bible",
+      "rovid": "Where the first complete Hungarian Bible was printed in 1590, now a Hungaricum.",
+      "reszletes": "The first complete Bible in Hungarian, the Vizsoly Bible translated by Gáspár Károli, was printed in Vizsoly in 1590. According to the textbook it is a Hungaricum, and the village is a key memorial site of Hungarian cultural history."
+    },
+    "276": {
+      "nev": "Pákozd Military Memorial Park",
+      "rovid": "The memorial site of the Battle of Pákozd (September 1848) by Lake Velence.",
+      "reszletes": "Pákozd is the memorial site of the Battle of Pákozd fought in September 1848. The monuments of the Military Memorial Park commemorate the War of Independence and the wars of the 20th century. Located on the northern shore of Lake Velence, the site combines well with an excursion around the lake."
+    },
+    "277": {
+      "nev": "Kápolnásnyék – Vörösmarty Memorial House",
+      "rovid": "The birthplace of Mihály Vörösmarty, with a memorial house in his childhood home.",
+      "reszletes": "Kápolnásnyék is the birthplace of the poet Mihály Vörösmarty, and a memorial house in his childhood home keeps his memory alive. Nearby Sukoró, with its vineyards and panoramic viewpoints, is a popular holiday village in the Lake Velence area."
+    },
+    "278": {
+      "nev": "Martonvásár Agroverzum",
+      "rovid": "An interactive science centre on crop production and agricultural science.",
+      "reszletes": "Agroverzum is an interactive science centre presenting the world of crop production and agricultural science. It is a popular destination for school trips and can be combined with a visit to the Brunszvik Mansion in Martonvásár."
+    },
+    "279": {
+      "nev": "Mór Wine District",
+      "rovid": "The wine district of the Mór Trench between the Vértes and the Bakony, symbolised by Ezerjó.",
+      "reszletes": "The Mór Wine District lies in the Mór Trench between the Vértes and Bakony mountains, and its emblem is the Ezerjó grape. Viticulture here can be traced back to the 12th century, and the district is famous for its fresh, crisp white wines."
+    },
+    "280": {
+      "nev": "Csókakő Castle",
+      "rovid": "A medieval castle on the western side of the Vértes overlooking the Mór Trench.",
+      "reszletes": "Csókakő Castle is a medieval castle on the western side of the Vértes Hills, whose ruins are being continuously restored. Its viewpoint overlooks the vineyards and hills of the Mór Trench."
+    },
+    "281": {
+      "nev": "Csákvár – Esterházy Mansion",
+      "rovid": "A Baroque–Rococo mansion with Neoclassical influences and an English garden open to visitors.",
+      "reszletes": "The Esterházy Mansion in Csákvár was built in the mid-18th century in a Baroque–Rococo style with Neoclassical influences and now houses a hospital. Its English garden can be visited, and the village also has the Vértes Museum."
+    },
+    "282": {
+      "nev": "Alcsút Arboretum",
+      "rovid": "Palatine Joseph’s English garden and arboretum of about 40 hectares, with the Neoclassical façade of the palace.",
+      "reszletes": "The Alcsút Arboretum is the English garden and arboretum of Palatine Joseph, laid out from 1825 on about 40 hectares with some 540 species. The palace designed by Mihály Pollack was built between 1819 and 1827; its ruins were demolished in 1951, and only the main façade and the columned portico survive."
+    },
+    "283": {
+      "nev": "Veszprém – Dezső Laczkó Museum",
+      "rovid": "A museum presenting the history, ethnography and natural heritage of Veszprém and the Bakony.",
+      "reszletes": "The Dezső Laczkó Museum presents the history, ethnography and natural heritage of Veszprém and the Bakony. It is a good complement to a visit to the Castle Quarter."
+    },
+    "284": {
+      "nev": "Veszprém – Séd Valley",
+      "rovid": "A green promenade below the Castle Quarter in the valley of the Séd stream.",
+      "reszletes": "The valley of the Séd stream is a green promenade below the Castle Quarter of Veszprém. The city was built on five hills on both sides of the stream, so the valley offers special views of the castle walls and the hills."
+    },
+    "285": {
+      "nev": "Sümeg – Franciscan Church and Kisfaludy Memorial House",
+      "rovid": "A Baroque Franciscan church with Maulbertsch frescoes and Sándor Kisfaludy’s memorial house below the castle.",
+      "reszletes": "The frescoes of Sümeg’s Baroque Franciscan church were painted by Maulbertsch, and the bishop’s palace and townhouses complete the Baroque townscape. The poet Sándor Kisfaludy and his wife lived in the Kisfaludy Memorial House from 1800; besides the poet’s memorial room, the exhibition includes a geological collection and local-history rooms."
+    },
+    "286": {
+      "nev": "Somló Hill",
+      "rovid": "A basalt butte on the edge of the Little Hungarian Plain, home to one of Hungary’s smallest and oldest wine districts.",
+      "reszletes": "Somló is a basalt butte (an isolated volcanic hill) on the edge of the Little Hungarian Plain. Its slopes host the Somló Wine District, one of the smallest and oldest in Hungary, whose main varieties are Furmint, Juhfark, Hárslevelű and Olaszrizling. Cellars, press houses, a nature trail and castle ruins can be seen on the hill."
+    },
+    "287": {
+      "nev": "Pápa – Great Church (St Stephen’s Church)",
+      "rovid": "A Baroque parish church with frescoes and paintings by Maulbertsch.",
+      "reszletes": "St Stephen’s Church is the characteristic Baroque parish church of central Pápa. Its interior is decorated with frescoes and paintings by Maulbertsch."
+    },
+    "288": {
+      "nev": "Pápa Reformed Collections",
+      "rovid": "The nationally important library and collections of a centre of Transdanubian Calvinism.",
+      "reszletes": "Pápa is one of the centres of the Reformed (Calvinist) Church in Transdanubia. The college’s great library, archives and church-history collection are of national importance."
+    },
+    "289": {
+      "nev": "Ganna – Esterházy Mausoleum",
+      "rovid": "The mausoleum of the Esterházy family in a small Bakony village.",
+      "reszletes": "The mausoleum of the Esterházy family stands in Ganna. The village near Pápa is a quiet stop on excursions in the Bakony."
+    },
+    "290": {
+      "nev": "Magyarpolány",
+      "rovid": "A German-minority village with nearly a hundred protected porch houses and a famous passion play.",
+      "reszletes": "Magyarpolány is a German-minority village with porched farmhouses, nearly a hundred of which are protected. It is famous for the passion play performed on Calvary Hill and at the Stations of the Cross, and its village renewal programme received a Europa Nostra medal in 1992."
+    },
+    "291": {
+      "nev": "Döbrönte – Szarvaskő Castle",
+      "rovid": "Castle ruins above the village, once owned by the Himfy family.",
+      "reszletes": "Döbrönte once belonged to the Himfy family. The ruins of Szarvaskő Castle above the village are a popular destination for castle tourism in the Bakony."
+    },
+    "292": {
+      "nev": "Zirc – Antal Reguly Museum",
+      "rovid": "A museum on the main square of Zirc commemorating the researcher of Finno-Ugric language kinship.",
+      "reszletes": "Housed in the Dubniczay House on the main square of Zirc, the Antal Reguly Museum commemorates Antal Reguly, who researched Finno-Ugric language kinship. It is the town’s other key sight besides the Cistercian abbey."
+    },
+    "293": {
+      "nev": "Bakonybél – Monastery of St Maurice",
+      "rovid": "A Benedictine monastery founded by St Stephen in 1018 in the heart of the Bakony.",
+      "reszletes": "The monastery at Bakonybél was founded by King St Stephen in 1018. Today it is home to a Benedictine community, with a Baroque church, a herb garden, a nature-conservation exhibition and an icon-painting workshop."
+    },
+    "294": {
+      "nev": "Pannon Observatory",
+      "rovid": "A centre of astro-tourism under the low light pollution of the Bakony sky.",
+      "reszletes": "Thanks to the low light pollution of the Bakony, the Pannon Observatory in Bakonybél is a centre of astro-tourism. Its presentations introduce visitors to observing the night sky."
+    },
+    "295": {
+      "nev": "Tata – Old Lake and Cseke Lake",
+      "rovid": "The lakes and springs of the “town of waters”, with thousands of wild geese in winter.",
+      "reszletes": "Tata is the “town of waters”: its lakes and springs define the townscape. In winter thousands of wild geese rest on the Old Lake. The town also has 18th-century watermills and a geological nature trail on Calvary Hill."
+    },
+    "296": {
+      "nev": "Brigetio – Roman Legionary Fortress",
+      "rovid": "The excavated ruins of a Roman legionary fortress in Szőny, with the Brigetio Spa.",
+      "reszletes": "The excavated ruins of the Roman legionary fortress of Brigetio can be seen in Szőny, now part of Komárom. The Brigetio Spa is also located here. Komárom lies on both banks of the Danube, linked by a bridge to Komárno on the Slovak side."
+    },
+    "297": {
+      "nev": "Tatabánya Turul Monument",
+      "rovid": "One of Europe’s largest bird statues on the edge of Kő Hill.",
+      "reszletes": "The bronze Turul statue on the edge of Kő Hill is one of the largest bird statues in Europe. Created by Gyula Donáth in 1907, it commemorates the Hungarian Conquest and the Battle of Bánhida of 907."
+    },
+    "298": {
+      "nev": "Szelim Cave",
+      "rovid": "A prehistoric cave in the Gerecse with Stone Age tools and animal bones.",
+      "reszletes": "The Szelim Cave in Tatabánya is a prehistoric cave in the Gerecse Hills where stone tools of early humans and animal bones were excavated. It opens on Kő Hill, near the Turul Monument."
+    },
+    "299": {
+      "nev": "Tatabánya – Mining Heritage",
+      "rovid": "Mining and industrial-history museums presenting the heritage of coal mining.",
+      "reszletes": "The mining and industrial-history museums of Tatabánya present the heritage of coal mining, which shaped the development of the town."
+    },
+    "300": {
+      "nev": "Vértesszőlős Early Human Site",
+      "rovid": "The site of “Samu”, an early human about 300,000 years old, now a nature reserve.",
+      "reszletes": "Vértesszőlős is where “Samu”, the occipital bone of an early human about 300,000 years old, was found. Children’s tooth fragments, traces of hearths, stone tools, animal bones and fossilised animal footprints were also discovered. The site is now a 35-hectare nature reserve."
+    },
+    "301": {
+      "nev": "Oroszlány Mining Museum",
+      "rovid": "The history of coal mining in Oroszlány, in the former building of Shaft XX.",
+      "reszletes": "The Mining Museum in Oroszlány presents the history of the town’s coal mining, which began here in 1937. It is housed in the former building of Shaft XX, and the Camaldolese hermitage in nearby Majk also welcomes visitors."
+    },
+    "302": {
+      "nev": "Gesztes Castle",
+      "rovid": "Castle ruins in the forests of the Vértes, a destination for hiking and hunting tourism.",
+      "reszletes": "Gesztes Castle is a ruin standing in the forests of the Vértes Hills. The castle above Várgesztes is a popular destination for hikers and hunting tourism, with guest houses in the surrounding area."
+    },
+    "303": {
+      "nev": "Gerecse Quarries (Süttő, Tardos)",
+      "rovid": "Nationally known quarries: the travertine of Süttő and the red limestone of Tardos.",
+      "reszletes": "The quarries of the Gerecse Hills are known nationwide. The white freshwater limestone (travertine) of Süttő and the reddish-brown limestone of Tardos are famous building and decorative stones found on many buildings in Hungary."
+    },
+    "304": {
+      "nev": "Dunaalmás – Lilla’s Grave",
+      "rovid": "Csokonai’s muse Lilla (Julianna Vajda) lived here and is buried here.",
+      "reszletes": "Lilla – Julianna Vajda, the muse of the poet Mihály Csokonai Vitéz – lived and is buried in Dunaalmás. According to the textbook, her statue stands in Mocsa (Mača) in Slovakia; Dunaalmás is a popular destination for those interested in literary memorial sites."
+    },
+    "305": {
+      "nev": "Győr – Széchenyi Square",
+      "rovid": "The Baroque ensemble of the medieval main square with St Ignatius Church and the Széchenyi Pharmacy.",
+      "reszletes": "Széchenyi Square in Győr is the Baroque ensemble of the medieval main square. It features the Abbot’s House, home to the János Xantus Museum, the twin-towered St Ignatius Church, the Marian column of 1686 and the Széchenyi Pharmacy, founded by the Jesuits in 1654 and now a museum pharmacy."
+    },
+    "306": {
+      "nev": "Győr – Bécsi kapu Square",
+      "rovid": "The oval Carmelite church and the Hab-Mária statue by the River Rába.",
+      "reszletes": "The finest building on Bécsi kapu Square is the oval-plan Carmelite church designed by Athanasius Martin Witwer (1716–1725). Beside it stands the Hab-Mária statue, one of the most beautiful Baroque Madonna statues in Hungary."
+    },
+    "307": {
+      "nev": "Győr National Theatre",
+      "rovid": "A theatre opened in 1978 with a façade designed by Vasarely, home of the Győr Ballet.",
+      "reszletes": "The exterior cladding of the Győr National Theatre, opened in 1978, was made to designs by Victor Vasarely. The Győr Ballet also performs here."
+    },
+    "308": {
+      "nev": "Pannonhalma–Sokoróalja Wine District and Arboretum",
+      "rovid": "A wine district around the abbey known for Rhine Riesling and Traminer, with a 22-hectare arboretum.",
+      "reszletes": "The wines grown around Pannonhalma Archabbey on the western slopes of the Sokoró Hills are characterised by Rhine Riesling and Traminer. The abbey’s 22-hectare arboretum is also open to visitors."
+    },
+    "309": {
+      "nev": "Mosonmagyaróvár – Óvár Castle",
+      "rovid": "A four-towered castle built on Roman foundations, a centre of agricultural higher education since 1818.",
+      "reszletes": "Óvár Castle was built in the 13th century on the remains of a Roman settlement and is a repeatedly remodelled building with four corner towers. It has been a centre of agricultural higher education since 1818."
+    },
+    "310": {
+      "nev": "Mosonmagyaróvár – Hanság Museum",
+      "rovid": "A museum of the history, wildlife and industry of the town and the Hanság, with a Roman lapidarium.",
+      "reszletes": "The Hanság Museum presents the history, wildlife and industrial heritage of the town and the Hanság region, and also has a Roman lapidarium. The name Mosonmagyaróvár reflects the 1939 merger of Moson and Magyaróvár."
+    },
+    "311": {
+      "nev": "Szigetköz Landscape Protection Area",
+      "rovid": "A floodplain landscape nearly 50 km long between the Old Danube and the Mosoni-Duna, a centre of water tourism.",
+      "reszletes": "The Szigetköz is a landscape unit nearly 50 km long between the Old Danube and the Mosoni-Duna, part of the Danube’s alluvial fan. Its thick gravel layer holds one of Europe’s largest natural reservoirs of drinking-quality water. Ásványráró is a centre for angling, hunting and water tourism, while Hédervár welcomes visitors with a castle hotel and memories of the Héderváry family."
+    },
+    "312": {
+      "nev": "Sopron – Main Square and Goat Church",
+      "rovid": "One of Hungary’s most harmonious main squares, with the Goat Church, where a coronation took place.",
+      "reszletes": "Sopron’s Main Square is one of Hungary’s most harmonious architectural ensembles. The Goat Church was built around 1280, and a royal coronation (Ferdinand III, 1625) and Diets were held within its walls. The square also features the Holy Trinity Column of 1701, the Storno House and the Pharmacy House, a pharmacy since 1640 and now the Pharmacy Museum."
+    },
+    "313": {
+      "nev": "Sopron Museum Quarter",
+      "rovid": "A museum complex created by linking the Storno, General’s and Fabricius houses with the Fire Tower.",
+      "reszletes": "Created by linking the Storno House, the General’s House, the Fabricius House and the Fire Tower, the Museum Quarter presents Sopron’s Roman, medieval and bourgeois past."
+    },
+    "314": {
+      "nev": "Sopron Hills – Lővérek and Károly Lookout",
+      "rovid": "The Lővérek area and the Károly Lookout, a popular excursion destination above Sopron.",
+      "reszletes": "The Lővérek area and the Károly Lookout are popular excursion spots in the Sopron Hills. The highest point of the hills in Hungary is Magas-bérc (557 m). Kékfrankos is the best-known of the town’s wines."
+    },
+    "315": {
+      "nev": "Balf Spa",
+      "rovid": "Carbonated, lithium-rich springs already used by the Romans, now a spa hotel and bath.",
+      "reszletes": "The carbonated, lithium-rich springs of Balf were already used by the Romans; today a spa hotel and bath operate here. The cemetery contains a memorial to the writer Antal Szerb."
+    },
+    "316": {
+      "nev": "Kócsagvár – Fertő–Hanság National Park",
+      "rovid": "The national park’s headquarters and visitor centre with nature trails.",
+      "reszletes": "Kócsagvár in Sarród is the headquarters and visitor centre of the Fertő–Hanság National Park Directorate. The park’s nature trails and exhibition sites help visitors discover the birdlife of the Fertő landscape."
+    },
+    "317": {
+      "nev": "Széchenyi Museum Railway",
+      "rovid": "A narrow-gauge museum railway between Nagycenk and Fertőboz.",
+      "reszletes": "The 760 mm narrow-gauge Széchenyi Museum Railway, 3,600 m long, runs between Nagycenk and Fertőboz and was built in 1972. It combines well with a visit to the Széchenyi Mansion in Nagycenk."
+    },
+    "318": {
+      "nev": "Hidegség – St Andrew’s Church",
+      "rovid": "A church near Lake Fertő preserving a 12th-century rotunda core and frescoes of the apostles.",
+      "reszletes": "St Andrew’s Church in Hidegség preserves a 12th-century rotunda core and frescoes of the apostles. It is one of the finest Árpád-era monuments of the Fertő landscape."
+    },
+    "319": {
+      "nev": "Rábaköz – Csorna and Kapuvár",
+      "rovid": "Csorna’s Premonstratensian provostry, Kapuvár’s Esterházy Mansion and the folk art of the Rábaköz.",
+      "reszletes": "The Premonstratensian provostry church and monastery of Csorna, the Esterházy Mansion of Kapuvár and the distinctive “spider” embroidery of Hövej present the folk art and history of the Rábaköz region."
+    },
+    "320": {
+      "nev": "Kőszeg – Jurisics Square",
+      "rovid": "The monument-rich main square of the medieval town centre, with the Heroes’ Tower.",
+      "reszletes": "Jurisics Square is the monument-rich main square of Kőszeg’s medieval core, with the Town Hall, the Sgraffito House (information centre of the Írottkő Nature Park), the Pákh House, the Marian column of 1739 and St James’s Church. The Heroes’ Tower commemorates the castle’s defenders, and a carillon plays twice a day from the tower of the Sacred Heart Church."
+    },
+    "321": {
+      "nev": "Kőszeg Mountains – Írottkő Nature Park",
+      "rovid": "Transdanubia’s highest point, Írott-kő (882 m), and Hungary’s first nature park.",
+      "reszletes": "Írott-kő (882 m) is the highest point in Transdanubia, and the Austrian–Hungarian border runs through its lookout tower. The mountains are part of the Kőszeg Landscape Protection Area, where the Írottkő Nature Park, Hungary’s first nature park, was established in 1997. Nearby villages – Cák with its row of wine cellars, Velem and Bozsok – are popular excursion destinations."
+    },
+    "322": {
+      "nev": "Szombathely – Ruin Garden and Amber Road",
+      "rovid": "The largest excavated part of Roman Savaria, with a mosaic floor and a section of the Amber Road.",
+      "reszletes": "The Ruin Garden next to the cathedral is the largest continuous excavated area of Roman Savaria. Here visitors can see the mosaic floor of the so-called St Quirinus Basilica – now associated by researchers with the Roman governor’s palace – basalt-paved Roman roads and a section of the Amber Road."
+    },
+    "323": {
+      "nev": "Szombathely Cathedral and Bishop’s Palace",
+      "rovid": "The twin-towered cathedral designed by Melchior Hefele and the Zopf-style Bishop’s Palace.",
+      "reszletes": "Maria Theresa founded the Diocese of Szombathely in 1777. The twin-towered cathedral was designed by Melchior Hefele (1791–1797). Beside it stands the Zopf-style Bishop’s Palace, whose Sala Terrena displays Roman inscribed stones collected by the bishop – Hungary’s first archaeological museum."
+    },
+    "324": {
+      "nev": "Szombathely – St Martin’s Church",
+      "rovid": "The Dominican church built, according to tradition, over the birthplace of St Martin.",
+      "reszletes": "According to tradition, the Dominican church was built over the birthplace of St Martin (c. 316–397). Martin became Bishop of Tours in 371, and his feast day on 11 November is the basis of the St Martin’s Day traditions."
+    },
+    "325": {
+      "nev": "Vas County Village Museum",
+      "rovid": "An open-air museum opened in 1973 with the finest examples of Vas County’s folk architecture.",
+      "reszletes": "Opened in 1973, the Vas County Village Museum is an open-air ethnographic collection presenting the finest examples of the county’s folk architecture, including features of Croatian and German minority villages. It hosts traditional fairs and events, among them the St Martin’s Day fair."
+    },
+    "326": {
+      "nev": "Kámon Arboretum",
+      "rovid": "One of Hungary’s richest dendrological collections, with beautiful rhododendron blooms in May.",
+      "reszletes": "The Kámon Arboretum in Szombathely is one of Hungary’s richest dendrological collections and is especially beautiful when the rhododendrons bloom in May. The town’s Savaria Museum, founded in 1908, and the Szombathely Gallery can also be visited."
+    },
+    "327": {
+      "nev": "Sárvár Spa and Arboretum",
+      "rovid": "A spa based on 44 °C thermal water found during oil exploration, plus a 9-hectare arboretum.",
+      "reszletes": "The spa in Sárvár was built on 44 °C thermal water discovered during oil exploration and is an internationally known health-tourism centre of the region. A 9-hectare arboretum can also be visited in the town centre."
+    },
+    "328": {
+      "nev": "Bükfürdő",
+      "rovid": "An internationally known spa built on thermal water that gushed forth during oil drilling in 1957.",
+      "reszletes": "In Bük, thermal water gushed forth from a depth of 1,280 metres during oil exploration in 1957. The first pool opened in 1962; today the spa has a water surface of 5,200 m² and is one of the best-known spas in the region."
+    },
+    "329": {
+      "nev": "Celldömölk – Ság Hill",
+      "rovid": "A volcanic butte, a protected landscape since 1975, where Loránd Eötvös also carried out experiments.",
+      "reszletes": "Ság Hill near Celldömölk is a volcanic butte (291 m) that has been a protected landscape area since 1975. Loránd Eötvös also carried out experiments here."
+    },
+    "330": {
+      "nev": "Körmend – Batthyány Castle",
+      "rovid": "A four-towered castle-mansion of medieval origin with a 48-hectare park.",
+      "reszletes": "The Batthyány Castle in Körmend is a castle-mansion of medieval origin with four corner towers, owned by the Batthyány family and surrounded by a 48-hectare park. László Batthyány-Strattmann, “the doctor of the poor”, lived here."
+    },
+    "331": {
+      "nev": "Szentgotthárd Cistercian Church",
+      "rovid": "The Baroque church of the abbey founded by Béla III in 1183, with memories of the 1664 battle.",
+      "reszletes": "King Béla III founded the Cistercian abbey of Szentgotthárd in 1183. Its Baroque church was built to designs by Anton Pilgram, and the Battle of Saint Gotthard of 1664 was fought near the town."
+    },
+    "332": {
+      "nev": "Őriszentpéter – Árpád-era Church",
+      "rovid": "The centre of the Őrség with a 13th-century Romanesque church and saw-tooth portal.",
+      "reszletes": "Őriszentpéter is the centre of the Őrség region and seat of the Őrség National Park Directorate. Its 13th-century Romanesque Church of St Peter is known for its saw-tooth portal and tower with twin windows."
+    },
+    "333": {
+      "nev": "Szalafő–Pityerszer – Őrség Folk Heritage Ensemble",
+      "rovid": "The finest example of the “szer” settlement pattern, with traditional Őrség farmsteads.",
+      "reszletes": "The Őrség Folk Heritage Ensemble at Szalafő-Pityerszer is the finest example of the “szer” settlement pattern of dispersed house groups. Its enclosed, bent and “kástu” farmsteads present the traditional way of life of the Őrség."
+    },
+    "334": {
+      "nev": "Velemér – Holy Trinity Church",
+      "rovid": "A church decorated with frescoes painted by János Aquila in 1377, the most visited monument of the Őrség.",
+      "reszletes": "The walls of the Holy Trinity Church in Velemér are covered with biblical frescoes painted by János Aquila in 1377. It is the most visited monument in the Őrség."
+    },
+    "335": {
+      "nev": "Magyarszombatfa – Pottery and the Pankasz Belfry",
+      "rovid": "Folk pottery workshops and one of the finest Őrség belfries, the wooden belfry of Pankasz.",
+      "reszletes": "Folk pottery workshops operate in Magyarszombatfa and Gödörháza, where visitors can learn about traditional Őrség ceramics. In nearby Pankasz stands a skirted wooden belfry built around 1730, one of the finest belfries in the Őrség."
+    },
+    "336": {
+      "nev": "Zalaegerszeg Oil Industry Museum",
+      "rovid": "The heritage of Hungarian hydrocarbon exploration and production, next to the Göcsej Village Museum.",
+      "reszletes": "Next to the Göcsej Village Museum, the Oil Industry Museum presents the heritage of Hungarian hydrocarbon exploration and production and recalls the traditions of the Zala oil industry."
+    },
+    "337": {
+      "nev": "Zalalövő – Roman Ruins of Salla",
+      "rovid": "The excavated buildings of Roman Salla and a section of the Amber Road.",
+      "reszletes": "In Zalalövő visitors can see the excavated buildings of Roman Salla and a section of the Amber Road. The Romans also crossed the river at the site of today’s Zala bridge."
+    },
+    "338": {
+      "nev": "Türje Premonstratensian Church",
+      "rovid": "A 13th-century Premonstratensian abbey church preserved almost intact.",
+      "reszletes": "The 13th-century Premonstratensian abbey church in Türje is the work of a French building workshop and has survived almost intact. It is one of the most important Árpád-era monuments in the Zala Hills."
+    },
+    "339": {
+      "nev": "Búcsúszentlászló Pilgrimage Church",
+      "rovid": "A 13th-century Romanesque church on a former marsh island, a Marian shrine drawing large crowds.",
+      "reszletes": "Standing on an island in a former marsh, the 13th-century Romanesque church of Búcsúszentlászló is a Marian shrine that attracts large crowds from the region."
+    },
+    "340": {
+      "nev": "Söjtör – Birthplace of Ferenc Deák",
+      "rovid": "The birthplace of Ferenc Deák, “the sage of the nation”, with a permanent exhibition.",
+      "reszletes": "Ferenc Deák, “the sage of the nation”, was born in Söjtör on 17 October 1803. A permanent exhibition in his birthplace presents his life and work."
+    },
+    "341": {
+      "nev": "Nagykanizsa – Lower Town Church and Friary",
+      "rovid": "The town’s most valuable monument, a Baroque Franciscan church built from the bricks of Kanizsa Castle.",
+      "reszletes": "The Lower Town church and friary is Nagykanizsa’s most valuable monument: the Franciscans built it in the Baroque style between 1702 and 1714 from the bricks of the demolished Kanizsa Castle."
+    },
+    "342": {
+      "nev": "Nagykanizsa – György Thury Museum",
+      "rovid": "A museum in the town’s oldest building, the Batthyány Mansion, with the Turkish Well.",
+      "reszletes": "The Batthyány Mansion is Nagykanizsa’s oldest building, built between 1705 and 1712 from the bricks of Kanizsa Castle. Besides the archaeological and local-history exhibitions of the György Thury Museum housed in it, the Ottoman-era Turkish Well can also be seen. A monument marks the 17th meridian of longitude passing through the town."
     }
   }
 };
