@@ -30,11 +30,14 @@ NINCS szerveroldali kód. A böngésző közvetlenül a fájlokat tölti be.
 - `alkalmazas.js` — MŰKÖDÉS: router, térkép (Leaflet), kártyák, kereső/szűrő,
   modális ablak, képbetöltő, kvízvezérlés, valamint a kérdés- és
   válaszsorrend keverése. Az `adatok.js` és a `kviz.js` után töltődik be.
-- `kepek/` — a jövőbeli saját képtár helye (egyelőre üres).
+- `topografia-adatok.js` — TARTALOM: a topográfia-gyakorló földrajzi elemei (`TOPO_ELEMEK`: hegységek, tájak, csúcsok, főváros és megyeszékhelyek, folyók, tavak) és az alaptérkép beállítása (`TOPO_ALAPTERKEP`).
+- `topografia.js` — MŰKÖDÉS: a `#/topografia` nézet (gyakorlás: „Hol van?”, „Mi ez?”, „Melyik régió?”; tanulómód; hibák gyakorlása). Önálló IIFE, csak a `renderTopografia()` függvényt adja ki.
+- `topografia-domborzat.js` — szabad felhasználású domborzati alaptérkép (vektoros határok, folyók, tavak); csak `TOPO_ALAPTERKEP.tipus = "domborzat"` esetén töltődik be.
+- `kepek/` — saját képtár; itt van a topográfia két alaptérképe is (`topografia-vakterkep.jpg`, `topografia-domborzat.webp`).
 
 ## Betöltési sorrend (fontos)
 
-1. Leaflet (CDN) → 2. `adatok.js` → 3. `kviz.js` → 4. `alkalmazas.js`
+1. Leaflet (CDN) → 2. `adatok.js` → 3. `kviz.js` → 4. `topografia-adatok.js` → 5. `forditas-en.js` → 6. `alkalmazas.js` → 7. `topografia.js`
 Az `alkalmazas.js` a `REGIOK`, `LATV` és `kvizKerdesek` globális adatokra épül,
 ezért az `adatok.js`-nek és a `kviz.js`-nek előbb kell betöltődnie.
 

@@ -85,6 +85,7 @@ function updateChrome(lang,path){
   document.documentElement.lang=lang;
   document.getElementById('navFooldal').textContent=lang==='en'?'Home':'Főoldal';
   document.getElementById('navRegiok').textContent=lang==='en'?'Regions':'Régiók';
+  const nTo=document.getElementById('navTopo');if(nTo){nTo.textContent=lang==='en'?'Topography':'Topográfia';nTo.href=lang==='en'?'#/en/topografia':'#/topografia';}
   document.querySelector('.nav-logo').innerHTML=lang==='en'?'Hungarian <span>Tourism Atlas</span>':'Magyar <span>Turisztikai Atlasz</span>';
   document.querySelector('.nav-logo').href=lang==='en'?'#/en/':'#/';
   document.getElementById('navFooldal').href=lang==='en'?'#/en/':'#/';document.getElementById('navRegiok').href=lang==='en'?'#/en/regiok':'#/regiok';
@@ -137,11 +138,12 @@ let kvizAllapot=null;
 
 /* ════════ ROUTER ════════ */
 function frissitAktivNav(h){
-  const nFo=document.getElementById('navFooldal'),nRe=document.getElementById('navRegiok');
+  const nFo=document.getElementById('navFooldal'),nRe=document.getElementById('navRegiok'),nTo=document.getElementById('navTopo');
   if(!nFo||!nRe)return;
   const fooldalAktiv=h===''||h==='/';
   const regiokAktiv=h==='/regiok'||/^\/regio\//.test(h)||/^\/nyomtat\//.test(h);
-  [[nFo,fooldalAktiv],[nRe,regiokAktiv]].forEach(([el,aktiv])=>{
+  const topoAktiv=h==='/topografia';
+  [[nFo,fooldalAktiv],[nRe,regiokAktiv],[nTo,topoAktiv]].filter(([el])=>el).forEach(([el,aktiv])=>{
     el.classList.toggle('active',aktiv);
     if(aktiv)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
   });
@@ -155,6 +157,7 @@ function router(){
   document.title=lang==='en'?'Hungarian Tourism Atlas':'Magyar Turisztikai Atlasz';
   frissitAktivNav(h);
   if(h==='/kviz'){renderKvizValaszto()}
+  else if(h==='/topografia'&&typeof renderTopografia==='function'){renderTopografia()}
   else{
     const qm=h.match(/^\/kviz\/([^/]+)$/);
     const nym=h.match(/^\/nyomtat\/(.+)$/);
