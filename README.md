@@ -2,7 +2,7 @@
 
 Ingyenes, online tananyag a 13. évfolyamos turisztikai technikus tanulók
 számára. Magyarországot 9 régiós oktatási/tananyagszerkezeti
-felosztásban mutatja be, összesen 157 nevezetességgel, interaktív térképpel
+felosztásban mutatja be, összesen 267 nevezetességgel, interaktív térképpel
 és tankönyvi mélységű leírásokkal.
 
 A projekt GitHub Pages alatt futó, statikus HTML/CSS/JS alkalmazás. Nincs
@@ -21,7 +21,7 @@ a repó gyökerében található. Ez egyszerűvé teszi a GitHub Pages publikál
 magyar-turisztikai-atlasz/
 ├── index.html        A HTML-váz; betölti a CSS-t, a külső könyvtárakat és a JS-fájlokat.
 ├── stilusok.css      Minden megjelenési szabály: layout, kártyák, térkép, modális ablak, mobilnézet.
-├── adatok.js         TARTALOM: a 9 régió és a 157 nevezetesség adatai.
+├── adatok.js         TARTALOM: a 9 régió és a 267 nevezetesség adatai.
 ├── kviz.js           TARTALOM: a statikus kvízkérdésbank régiónkénti kérdésekkel.
 ├── forditas-en.js     FORDÍTÁS: angol UI-, régió-, látványosság- és kvízszövegek stabil azonosítók szerint.
 ├── alkalmazas.js     MŰKÖDÉS: router, térkép, régióválasztás, szűrés, keresés, modális ablak, képbetöltő és kvízvezérlés.
