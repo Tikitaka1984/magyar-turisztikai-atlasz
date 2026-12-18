@@ -31,6 +31,7 @@
   <div class="nav-links">
     <a class="nav-link" id="navFooldal" href="#/">Főoldal</a>
     <a class="nav-link" id="navRegiok" href="#/regiok">Régiók</a>
+    <a class="nav-link" id="navTopo" href="#/topografia">Topográfia</a>
     <div class="language-switch" role="group" aria-label="Nyelvválasztás">
       <a id="langHu" href="#/" lang="hu" hreflang="hu">HU</a><span aria-hidden="true">|</span><a id="langEn" href="#/en/" lang="en" hreflang="en">EN</a>
     </div>
@@ -74,10 +75,14 @@ document.getElementById('temaValto').addEventListener('click', function(){
 <!-- TARTALOM: előbb töltődik be (a régiók és nevezetességek adatai) -->
 <script src="adatok.js"></script>
 <script src="kviz.js"></script>
+<!-- TOPOGRÁFIA: földrajzi elemek és alaptérkép (tartalom) -->
+<script src="topografia-adatok.js"></script>
 <!-- ANGOL FORDÍTÁSI RÉTEG: csak szöveg, a közös azonosítók az alapadatokban maradnak -->
 <script src="forditas-en.js"></script>
 <!-- MŰKÖDÉS: az adatokra és a kvízkérdésekre épül, ezért utána jön -->
 <script src="alkalmazas.js"></script>
+<!-- TOPOGRÁFIA-GYAKORLÓ: a #/topografia nézet működése -->
+<script src="topografia.js"></script>
 
 </body>
 </html>
