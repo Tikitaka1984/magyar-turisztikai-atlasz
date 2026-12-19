@@ -170,7 +170,12 @@ function makeMap(svg,box,scaleEl){
   const M={svg,box,view:{...FULL},raf:0,onClick:null,onZoom:null};
   M.gBase=el('g',{},svg);M.gGeo=el('g',{},svg);M.gLab=el('g',{},svg);M.gPts=el('g',{},svg);M.gAns=el('g',{},svg);
   el('image',{href:CFG.kep,x:R.x,y:R.y,width:R.w,height:R.h,preserveAspectRatio:'none',class:'relief'},M.gBase);
-  [['AUSZTRIA',47.98,16.25],['SZLOVÁKIA',48.52,19.2],['UKRAJNA',48.45,22.95],['ROMÁNIA',47.0,22.7],['SZERBIA',45.82,19.75],['HORVÁTORSZÁG',45.72,17.35],['SZLOVÉNIA',46.52,16.08]].forEach(([t,la,lo])=>{const e=el('text',{x:px(lo),y:py(la),class:'ctry','data-fs':10},M.gBase);e.textContent=t});
+  [['AUSZTRIA',47.98,16.12,'start'],['SZLOVÁKIA',48.52,19.2],['UKRAJNA',48.49,22.88,'end'],
+   ['ROMÁNIA',47.0,22.88,'end'],['SZERBIA',45.82,19.75],['HORVÁTORSZÁG',45.73,17.55],
+   ['SZLOVÉNIA',46.52,16.12,'start']].forEach(([t,la,lo,anchor='middle'])=>{
+    const e=el('text',{x:px(lo),y:py(la),class:'ctry','data-fs':10,style:`text-anchor:${anchor}`},M.gBase);
+    e.textContent=t;
+  });
   M.apply=()=>{const v=M.view;svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);const s=v.w/FULL.w;svg.style.setProperty('--s',s);
     if(scaleEl){const pxPerKm=box.clientWidth/v.w*K/110.57;const km=[5,10,20,25,50,100].find(k=>k*pxPerKm>60)||100;scaleEl.innerHTML=`<span style="display:inline-block;width:${Math.round(km*pxPerKm)}px;border-bottom:2px solid currentColor;border-left:1px solid;border-right:1px solid;height:6px;margin-right:6px;vertical-align:middle"></span>${km} km`}
     const u=v.w/Math.max(1,box.clientWidth), z=Math.min(1.35,Math.pow(FULL.w/v.w,0.12)), uz=u*z;
