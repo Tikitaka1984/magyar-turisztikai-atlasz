@@ -1079,3 +1079,47 @@ footer strong{color:var(--ink);font-family:'Fraunces',serif;font-weight:600}
 }
 @media (prefers-reduced-motion:reduce){.topo .ring{animation:none}
 }
+
+/* Nevezetességek: egységes atlaszrajz, külön a domborzati gyakorlástól. */
+.topo .mapframe{position:relative}
+.topo .atlas{
+  --sea:#eae7dc;--surface:#fbf8ef;--border:#797c6c;--nb:#a9aa99;
+  --water:#588bae;--lake:#b4d7e9;--atlas-text:#243e53;--atlas-water:#285e7f;--atlas-halo:#fbf8ef;
+}
+[data-tema="sotet"] .topo .atlas{
+  --sea:#242b33;--surface:#2e3740;--border:#8e9ba2;--nb:#6a7883;
+  --water:#7eafce;--lake:#385e77;--atlas-text:#edf1ea;--atlas-water:#bde1f3;--atlas-halo:#2e3740;
+}
+.topo .atlas .mapbox{border-radius:8px 8px 0 0;aspect-ratio:1.52}
+.topo .atlas .hu{stroke-width:1.15}
+.topo .atlas .nb{stroke-width:.7}
+.topo .atlas .lake{stroke-width:.7}
+.topo .atlas .maptools{
+  display:flex;flex-wrap:wrap;align-items:center;gap:7px;min-height:44px;padding:3px 6px;
+  background:var(--surface);color:var(--atlas-text);border:1px solid var(--hair);
+  border-top:0;border-radius:0 0 8px 8px;
+}
+.topo .north{display:inline-flex;align-items:center;gap:2px;font-size:.74rem;font-weight:700}
+.topo .atlas .ctl{position:static;display:flex;flex-direction:row;gap:3px;margin-left:auto;order:3}
+.topo .atlas .ctl button{width:44px;height:44px;border-radius:5px;color:var(--atlas-text)}
+.topo .atlas .scale{position:static;background:none;color:var(--atlas-text);white-space:nowrap;padding:0}
+.topo .atlas .scale span{margin-right:4px!important}
+.topo .atlas-town-label,.topo .atlas-water-label{
+  font-family:var(--f-b);font-weight:650;fill:var(--atlas-text);
+  stroke:var(--atlas-halo);stroke-linejoin:round;paint-order:stroke;
+}
+.topo .atlas-water-label{font-style:italic;fill:var(--atlas-water);text-anchor:middle}
+.topo .atlas-town-dot{fill:var(--atlas-text);stroke:var(--atlas-halo);stroke-width:1;vector-effect:non-scaling-stroke}
+.topo #tp-mapScope:not([hidden]){font-weight:650;letter-spacing:.02em;margin:0 0 6px}
+/* A topográfiai feladatnál a fejléc ne szélesítse ki a mobil nézetet. */
+@media(max-width:600px){
+  nav:has(#navTopo.active){flex-wrap:wrap;gap:4px;padding:7px 10px 0}
+  nav:has(#navTopo.active) .nav-links{flex:1 1 100%;min-width:0;margin:0;justify-content:space-between;flex-wrap:wrap}
+  nav:has(#navTopo.active) .nav-link{padding-inline:6px;letter-spacing:.045em}
+  nav:has(#navTopo.active) .language-switch{margin-left:0}
+}
+@media(max-width:380px){
+  nav:has(#navTopo.active) .nav-logo{min-height:34px;padding-right:44px}
+  nav:has(#navTopo.active) .tema-valto{position:absolute;top:3px;right:10px;margin:0}
+}
+.topo .map-result{margin:8px 0 0;padding-left:9px;border-left:3px solid var(--target);font-size:.92rem;font-weight:650;overflow-wrap:anywhere}

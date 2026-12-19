@@ -15,3 +15,9 @@
 
 - Forrás: [OpenStreetMap 88511 – Tisza-tó, 69. változat](https://www.openstreetmap.org/relation/88511/history/69), © OpenStreetMap közreműködők, [ODbL 1.0](https://www.openstreetmap.org/copyright). A vízfelület gyűrűit összefűztük és a nézet méretarányához egyszerűsítettük; ez az adatkivonat is ODbL 1.0 licencű.
 - Az egyszerűsített vízfelület a vektoros alaptérkép része, és nem módosít kérdést vagy pontozási geometriát.
+
+## Régiós nevezetesség-vaktérképek
+
+- A kilenc kivágat a tananyag régióit követi. Nem jelölünk új régióhatárt. Csak a nevezetességek régiós „Hol van?” és „Mi ez?” módjában jelenik meg ez a stílus, domborzati kép nélkül.
+- A vízrajz és az országhatárok a meglévő Natural Earth vektoralapból származnak. A Tisza-tó részletes vízfelületét lásd a [külön forrásleírásban](FORRASOK-tisza-to.md).
+- A két választható helyi támpont az OpenStreetMap településközéppontja: [Poroszló](https://www.openstreetmap.org/node/476801252), [Kisköre](https://www.openstreetmap.org/node/286963674). © OpenStreetMap közreműködők, [ODbL](https://www.openstreetmap.org/copyright). A támpont nem helyettesíti a nevezetesség saját koordinátáját.
