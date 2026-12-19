@@ -192,7 +192,11 @@ function makeMap(svg,box,scaleEl){
   M.fit=(lls,pad,minW)=>{if(!lls.length)return M.set(FULL,true);const xs=lls.map(p=>px(p[1])),ys=lls.map(p=>py(p[0]));let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
     let w=Math.max(x1-x0+2*pad,minW||200),h=Math.max(y1-y0+2*pad,(minW||200)/1.52);if(w/h<1.52)w=h*1.52;M.set({x:(x0+x1)/2-w/2,y:(y0+y1)/2-w/1.52/2,w},true)};
   M.zoomAt=(f,cx,cy)=>{const v=M.view;const nw=Math.max(70,Math.min(FULL.w*1.08,v.w*f));const k=nw/v.w;M.set({x:cx-(cx-v.x)*k,y:cy-(cy-v.y)*k,w:nw},false)};
-  const toSvg=(cx,cy)=>{const r=svg.getBoundingClientRect(),v=M.view;return {x:v.x+(cx-r.left)/r.width*v.w,y:v.y+(cy-r.top)/r.height*v.h}};
+  // Az SVG tényleges vetítése számol a képarányból eredő üres sávokkal is.
+  const toSvg=(cx,cy)=>{
+    const p=svg.createSVGPoint();p.x=cx;p.y=cy;
+    return p.matrixTransform(svg.getScreenCTM().inverse());
+  };
   M.toSvg=toSvg;
   // mutató: húzás, csippentés, kattintás
   const ptrs=new Map();let start=null,moved=false,pinch=null;
@@ -202,7 +206,7 @@ function makeMap(svg,box,scaleEl){
   svg.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);const f=pinch.d/d;const nw=Math.max(70,Math.min(FULL.w*1.08,pinch.v.w*f));const k=nw/pinch.v.w;M.set({x:pinch.c.x-(pinch.c.x-pinch.v.x)*k,y:pinch.c.y-(pinch.c.y-pinch.v.y)*k,w:nw});return}
     if(start&&ptrs.size===1){const dx=e.clientX-start.x,dy=e.clientY-start.y;if(!moved&&Math.hypot(dx,dy)>6){moved=true;box.classList.add('drag')}
-      if(moved){const r=svg.getBoundingClientRect();M.set({x:start.v.x-dx/r.width*start.v.w,y:start.v.y-dy/r.height*start.v.h,w:start.v.w})}}});
+      if(moved){const ctm=svg.getScreenCTM();M.set({x:start.v.x-dx/ctm.a,y:start.v.y-dy/ctm.d,w:start.v.w})}}});
   const end=e=>{if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;
     if(ptrs.size===0){box.classList.remove('drag');if(start&&!moved&&e.type==='pointerup'&&M.onClick){const p=toSvg(e.clientX,e.clientY);M.onClick(p,start.target)}start=null}};
   svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
