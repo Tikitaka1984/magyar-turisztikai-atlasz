@@ -58,6 +58,7 @@ const TOPO_HTML=`<div class="wrap topo-wrap">
    <div class="meta" id="tp-meta"></div>
    <div class="hint" id="tp-hintBox" hidden></div>
   </div>
+  <p class="note" id="tp-mapScope" hidden></p>
   <div class="mapbox" id="tp-mapbox">
    <svg id="tp-map" role="img" aria-label="Magyarország térképe" xmlns="http://www.w3.org/2000/svg"></svg>
    <div class="ctl"><button type="button" class="zin" aria-label="Nagyítás">+</button><button type="button" class="zout" aria-label="Kicsinyítés">&minus;</button><button type="button" class="zfit" aria-label="Teljes ország"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
@@ -139,6 +140,27 @@ GEO.forEach(g=>{const ty=g.c==='viz'?(g.t==='line'?'folyó':'tó'):CAT1[g.c];con
   ITEMS.push(it)});
 const BYKEY=Object.fromEntries(ITEMS.map(i=>[i.key,i]));
 const CITIES=ITEMS.filter(i=>i.cat==='varos');
+
+/* A tananyagi régiók térképkivágatai nem hivatalos határvonalak.
+   Mindig a teljes régiós kérdéskészlet pontjaiból indulunk ki, nem a kisorsolt helyekből. */
+function regionView(reg){
+  const area=REGIOK.find(r=>r.slug===reg);
+  const pts=ITEMS.filter(i=>i.kind==='latv'&&i.reg===reg).map(i=>[i.la,i.lo]);
+  if(!area||!pts.length)return null;
+  pts.push(area.koord);
+  // A két tóvidéknél a teljes névadó tó is legyen a kivágatban.
+  if(reg==='balaton'||reg==='tisza-to'){
+    const lake=GEO.find(g=>g.id===reg&&g.t==='poly');
+    if(lake)pts.push(...lake.poly);
+  }
+  const xs=pts.map(([,lo])=>px(lo)),ys=pts.map(([la])=>py(la));
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const ratio=FULL.w/FULL.h;
+  const w=Math.min(FULL.w,Math.max(230,x1-x0+96,(y1-y0+72)*ratio)),h=w/ratio;
+  const x=Math.max(FULL.x,Math.min(FULL.x+FULL.w-w,(x0+x1-w)/2));
+  const y=Math.max(FULL.y,Math.min(FULL.y+FULL.h-h,(y0+y1-h)/2));
+  return {x,y,w,h};
+}
 
 /* ---------- geometria ---------- */
 function hav(a,b,c,d){const R=6371,t=Math.PI/180,x=(c-a)*t,y=(d-b)*t,h=Math.sin(x/2)**2+Math.cos(a*t)*Math.cos(c*t)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(h)))}
@@ -268,7 +290,16 @@ function start(fromMist){
   let items;
   if(fromMist){items=mist().map(k=>BYKEY[k]);if(mode==='regio')items=items.filter(i=>i.kind==='latv');if(items.length<1)return;items=shuffle(items).slice(0,20)}
   else items=shuffle(pool()).slice(0,len);
-  st={items,i:0,res:[],mist:!!fromMist,ans:false,hint:false,poolAll:fromMist?ITEMS:pool()};
+  const reg=(!fromMist&&topic==='latv'&&mode!=='regio')?$('tp-regSel').value:'';
+  const regView=reg?regionView(reg):null;
+  st={items,i:0,res:[],mist:!!fromMist,ans:false,hint:false,poolAll:fromMist?ITEMS:pool(),regView};
+  const scope=$('tp-mapScope'),map=$('tp-map');
+  scope.hidden=!regView;
+  scope.textContent=regView?`Térképkivágat: ${RMAP[reg].nev}`:'';
+  map.setAttribute('aria-label',regView?`${RMAP[reg].nev} térképkivágata`:'Magyarország térképe');
+  const fit=$('tp-mapbox').querySelector('.zfit');
+  fit.setAttribute('aria-label',regView?'Vissza a régió térképéhez':'Teljes ország');
+  fit.title=fit.getAttribute('aria-label');
   show('play');$('tp-mapbox').classList.toggle('aim',mode==='hol');
   $('tp-dots').innerHTML=items.map(()=>'<i></i>').join('');
   clear(PM.gLab);
@@ -285,7 +316,7 @@ function round(){
     $('tp-qTxt').textContent=it.kind==='geo'?`Jelölje meg a térképen (${it.sub}):`:'Jelölje meg a térképen:';$('tp-nameTxt').textContent=it.name;
     $('tp-meta').innerHTML=it.tags.map(t=>`<span class="tp-tag">${esc(t)}</span>`).join('')+`<button class="linkbtn" id="tp-hintBtn" type="button">Tipp kérése (fél pont)</button>`;
     $('tp-hintBtn').onclick=()=>{st.hint=true;$('tp-hintBox').textContent=hintFor(it);$('tp-hintBox').hidden=false;$('tp-hintBtn').remove()};
-    PM.home=FULL;PM.set(FULL,true);
+    PM.home=st.regView||FULL;PM.set(PM.home,true);
   }else{
     $('tp-qTxt').textContent=mode==='mi'?'Mit jelöl a kiemelés?':'Melyik turisztikai régióban van a kiemelt nevezetesség?';$('tp-nameTxt').textContent=mode==='mi'?'':'?';
     if(mode==='regio'){$('tp-nameTxt').textContent=it.name}
@@ -305,8 +336,8 @@ function round(){
   updStat()}
 function updStat(){}
 function focusOn(M,it){const pts=it.t==='line'?it.paths.flat():it.t==='poly'?it.poly:[[it.la,it.lo]];
-  const rr=it.t==='pt'?it.r*K/110.57:0;M.home={...FULL};
-  if(mode==='regio')M.set(FULL,true);else M.fit(pts,rr+60,it.t==='pt'&&it.r<4?560:420)}
+  const rr=it.t==='pt'?it.r*K/110.57:0;M.home=st.regView||FULL;
+  if(mode==='regio'||st.regView)M.set(M.home,true);else M.fit(pts,rr+60,it.t==='pt'&&it.r<4?560:420)}
 PM.onClick=(p)=>{if(mode!=='hol'||!st||st.ans)return;const ll=inv(p.x,p.y);answerHol(ll.la,ll.lo)};
 function answerHol(la,lo){
   const it=st.items[st.i];st.ans=true;const {d,q}=distTo(it,la,lo);
@@ -317,7 +348,10 @@ function answerHol(la,lo){
   if(d>0.5){const tx=px(q[1]),ty=py(q[0]);el('line',{x1:gx,y1:gy,x2:tx,y2:ty,class:'gline'},PM.gAns)}
   el('circle',{cx:gx,cy:gy,'data-r':6,r:6,class:'guess'},PM.gAns);
   const [lx,ly]=itemLabelPos(it);label(PM.gAns,lx,ly,it.name,'tlabel',13,9,-9);
-  const pts2=[[la,lo]].concat(it.t==='line'?it.paths.flat():it.t==='poly'?it.poly:[[it.la,it.lo]]);PM.fit(pts2,70,480);
+  const pts2=[[la,lo]].concat(it.t==='line'?it.paths.flat():it.t==='poly'?it.poly:[[it.la,it.lo]]);
+  const v=st.regView;
+  if(v&&gx>=v.x&&gx<=v.x+v.w&&gy>=v.y&&gy<=v.y+v.h)PM.set(v,true);
+  else PM.fit(pts2,70,480);
   const txt=d<=0.5?'Telitalálat!':`${d<10?d.toFixed(1):Math.round(d)} km-re a ${it.t==='pt'&&it.r<4?'helytől':'célterülettől'}.`;
   feedback(cls,`<strong>${txt}</strong> ${pts} pont${st.hint?' (tippel)':''}`,it)}
 function answerChoice(v){
