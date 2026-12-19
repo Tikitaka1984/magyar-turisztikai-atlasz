@@ -58,6 +58,7 @@ const TOPO_HTML=`<div class="wrap topo-wrap">
    <div class="meta" id="tp-meta"></div>
    <div class="hint" id="tp-hintBox" hidden></div>
   </div>
+  <p class="note" id="tp-mapScope" hidden></p>
   <div class="mapbox" id="tp-mapbox">
    <svg id="tp-map" role="img" aria-label="Magyarország térképe" xmlns="http://www.w3.org/2000/svg"></svg>
    <div class="ctl"><button type="button" class="zin" aria-label="Nagyítás">+</button><button type="button" class="zout" aria-label="Kicsinyítés">&minus;</button><button type="button" class="zfit" aria-label="Teljes ország"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
@@ -112,6 +113,9 @@ function initTopo(){
 const LATV_=LATV.map(x=>({id:x.id,r:x.r,n:x.nev,t:x.tp,m:x.megye,k:x.kat||[],la:x.koord.lat,lo:x.koord.lng}));
 const REGIOK_=REGIOK.map(r=>({slug:r.slug,nev:r.nev,szin:r.szin}));
 const GEO=TOPO_ELEMEK, CFG=TOPO_ALAPTERKEP;
+const VEC=window.TOPO_DOMBORZAT.vec;
+const RELIEF_CATS=new Set(['hegyseg','taj','csucs']);
+const isReliefItem=it=>it?.kind==='geo'&&RELIEF_CATS.has(it.cat);
 const K=220, CC=Math.cos(47.2*Math.PI/180), NS='http://www.w3.org/2000/svg';
 const px=lo=>(lo-15.9)*CC*K, py=la=>(49.0-la)*K, inv=(x,y)=>({lo:x/(CC*K)+15.9,la:49.0-y/K});
 const {nyugat,kelet,eszak,del}=CFG.hatar;
@@ -139,6 +143,28 @@ GEO.forEach(g=>{const ty=g.c==='viz'?(g.t==='line'?'folyó':'tó'):CAT1[g.c];con
   ITEMS.push(it)});
 const BYKEY=Object.fromEntries(ITEMS.map(i=>[i.key,i]));
 const CITIES=ITEMS.filter(i=>i.cat==='varos');
+
+/* A tananyagi régiók térképkivágatai nem hivatalos határvonalak.
+   Mindig a teljes régiós kérdéskészlet pontjaiból indulunk ki, nem a kisorsolt helyekből. */
+function regionView(reg){
+  const area=REGIOK.find(r=>r.slug===reg);
+  const pts=ITEMS.filter(i=>i.kind==='latv'&&i.reg===reg).map(i=>[i.la,i.lo]);
+  if(!area||!pts.length)return null;
+  pts.push(area.koord);
+  // A két tóvidéknél a teljes névadó tó is legyen a kivágatban.
+  if(reg==='balaton'||reg==='tisza-to'){
+    const lake=GEO.find(g=>g.id===reg&&g.t==='poly');
+    if(reg==='tisza-to')pts.push(...TOPO_TISZA_VIZ.flat());
+    else if(lake)pts.push(...lake.poly);
+  }
+  const xs=pts.map(([,lo])=>px(lo)),ys=pts.map(([la])=>py(la));
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const ratio=FULL.w/FULL.h;
+  const w=Math.min(FULL.w,Math.max(230,x1-x0+96,(y1-y0+72)*ratio)),h=w/ratio;
+  const x=Math.max(FULL.x,Math.min(FULL.x+FULL.w-w,(x0+x1-w)/2));
+  const y=Math.max(FULL.y,Math.min(FULL.y+FULL.h-h,(y0+y1-h)/2));
+  return {x,y,w,h};
+}
 
 /* ---------- geometria ---------- */
 function hav(a,b,c,d){const R=6371,t=Math.PI/180,x=(c-a)*t,y=(d-b)*t,h=Math.sin(x/2)**2+Math.cos(a*t)*Math.cos(c*t)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(h)))}
@@ -169,7 +195,25 @@ const pathLL=(pts,close)=>'M'+pts.map(p=>f1(px(p[1]))+' '+f1(py(p[0]))).join('L'
 function makeMap(svg,box,scaleEl){
   const M={svg,box,view:{...FULL},raf:0,onClick:null,onZoom:null};
   M.gBase=el('g',{},svg);M.gGeo=el('g',{},svg);M.gLab=el('g',{},svg);M.gPts=el('g',{},svg);M.gAns=el('g',{},svg);
-  el('image',{href:CFG.kep,x:R.x,y:R.y,width:R.w,height:R.h,preserveAspectRatio:'none',class:'relief'},M.gBase);
+  const graphic=el('g',{},M.gBase);
+  M.setBase=(relief=false)=>{
+    if(M.relief===relief)return;
+    M.relief=relief;
+    svg.dataset.alapterkep=relief?'domborzat':'vektor';
+    graphic.replaceChildren();
+    if(relief){
+      el('image',{href:CFG.kep,x:R.x,y:R.y,width:R.w,height:R.h,preserveAspectRatio:'none',class:'relief'},graphic);
+      return;
+    }
+    el('rect',{x:R.x,y:R.y,width:R.w,height:R.h,fill:'var(--sea)'},graphic);
+    el('path',{d:VEC.countries.HU,fill:'var(--surface)'},graphic);
+    for(const [code,d] of Object.entries(VEC.countries))if(code!=='HU')el('path',{d,class:'nb'},graphic);
+    for(const r of VEC.rivers)el('path',{d:r.d,class:'riv','stroke-width':r.minor ? .85 : r.w>2 ? 2 : 1},graphic);
+    for(const l of VEC.lakes)if(l.n!=='Lake Tisza')el('path',{d:l.d,class:'lake'},graphic);
+    el('path',{d:TOPO_TISZA_VIZ.map(r=>pathLL(r,true)).join(''),class:'lake','fill-rule':'evenodd'},graphic);
+    el('path',{d:VEC.countries.HU,class:'hu'},graphic);
+  };
+  M.setBase();
   [['AUSZTRIA',47.98,16.12,'start'],['SZLOVÁKIA',48.52,19.2],['UKRAJNA',48.49,22.88,'end'],
    ['ROMÁNIA',47.0,22.88,'end'],['SZERBIA',45.82,19.75],['HORVÁTORSZÁG',45.73,17.55],
    ['SZLOVÉNIA',46.52,16.12,'start']].forEach(([t,la,lo,anchor='middle'])=>{
@@ -268,7 +312,16 @@ function start(fromMist){
   let items;
   if(fromMist){items=mist().map(k=>BYKEY[k]);if(mode==='regio')items=items.filter(i=>i.kind==='latv');if(items.length<1)return;items=shuffle(items).slice(0,20)}
   else items=shuffle(pool()).slice(0,len);
-  st={items,i:0,res:[],mist:!!fromMist,ans:false,hint:false,poolAll:fromMist?ITEMS:pool()};
+  const reg=(!fromMist&&topic==='latv'&&mode!=='regio')?$('tp-regSel').value:'';
+  const regView=reg?regionView(reg):null;
+  st={items,i:0,res:[],mist:!!fromMist,ans:false,hint:false,poolAll:fromMist?ITEMS:pool(),regView};
+  const scope=$('tp-mapScope'),map=$('tp-map');
+  scope.hidden=!regView;
+  scope.textContent=regView?`Térképkivágat: ${RMAP[reg].nev}`:'';
+  map.setAttribute('aria-label',regView?`${RMAP[reg].nev} térképkivágata`:'Magyarország térképe');
+  const fit=$('tp-mapbox').querySelector('.zfit');
+  fit.setAttribute('aria-label',regView?'Vissza a régió térképéhez':'Teljes ország');
+  fit.title=fit.getAttribute('aria-label');
   show('play');$('tp-mapbox').classList.toggle('aim',mode==='hol');
   $('tp-dots').innerHTML=items.map(()=>'<i></i>').join('');
   clear(PM.gLab);
@@ -276,6 +329,7 @@ function start(fromMist){
   round();$('tp-play').scrollIntoView({behavior:'smooth',block:'start'})}
 function round(){
   const it=st.items[st.i];st.ans=false;st.hint=false;
+  PM.setBase(isReliefItem(it));
   clear(PM.gPts);clear(PM.gAns);$('tp-fb').hidden=true;$('tp-nextBtn').hidden=true;$('tp-hintBox').hidden=true;
   [...$('tp-dots').children].forEach((d,k)=>{d.className=k<st.res.length?st.res[k].cls:k===st.i?'now':''});
   const tot=st.res.reduce((s,r)=>s+(r.pts??(r.ok?1:0)),0);
@@ -285,7 +339,7 @@ function round(){
     $('tp-qTxt').textContent=it.kind==='geo'?`Jelölje meg a térképen (${it.sub}):`:'Jelölje meg a térképen:';$('tp-nameTxt').textContent=it.name;
     $('tp-meta').innerHTML=it.tags.map(t=>`<span class="tp-tag">${esc(t)}</span>`).join('')+`<button class="linkbtn" id="tp-hintBtn" type="button">Tipp kérése (fél pont)</button>`;
     $('tp-hintBtn').onclick=()=>{st.hint=true;$('tp-hintBox').textContent=hintFor(it);$('tp-hintBox').hidden=false;$('tp-hintBtn').remove()};
-    PM.home=FULL;PM.set(FULL,true);
+    PM.home=st.regView||FULL;PM.set(PM.home,true);
   }else{
     $('tp-qTxt').textContent=mode==='mi'?'Mit jelöl a kiemelés?':'Melyik turisztikai régióban van a kiemelt nevezetesség?';$('tp-nameTxt').textContent=mode==='mi'?'':'?';
     if(mode==='regio'){$('tp-nameTxt').textContent=it.name}
@@ -305,8 +359,8 @@ function round(){
   updStat()}
 function updStat(){}
 function focusOn(M,it){const pts=it.t==='line'?it.paths.flat():it.t==='poly'?it.poly:[[it.la,it.lo]];
-  const rr=it.t==='pt'?it.r*K/110.57:0;M.home={...FULL};
-  if(mode==='regio')M.set(FULL,true);else M.fit(pts,rr+60,it.t==='pt'&&it.r<4?560:420)}
+  const rr=it.t==='pt'?it.r*K/110.57:0;M.home=st.regView||FULL;
+  if(mode==='regio'||st.regView)M.set(M.home,true);else M.fit(pts,rr+60,it.t==='pt'&&it.r<4?560:420)}
 PM.onClick=(p)=>{if(mode!=='hol'||!st||st.ans)return;const ll=inv(p.x,p.y);answerHol(ll.la,ll.lo)};
 function answerHol(la,lo){
   const it=st.items[st.i];st.ans=true;const {d,q}=distTo(it,la,lo);
@@ -317,7 +371,10 @@ function answerHol(la,lo){
   if(d>0.5){const tx=px(q[1]),ty=py(q[0]);el('line',{x1:gx,y1:gy,x2:tx,y2:ty,class:'gline'},PM.gAns)}
   el('circle',{cx:gx,cy:gy,'data-r':6,r:6,class:'guess'},PM.gAns);
   const [lx,ly]=itemLabelPos(it);label(PM.gAns,lx,ly,it.name,'tlabel',13,9,-9);
-  const pts2=[[la,lo]].concat(it.t==='line'?it.paths.flat():it.t==='poly'?it.poly:[[it.la,it.lo]]);PM.fit(pts2,70,480);
+  const pts2=[[la,lo]].concat(it.t==='line'?it.paths.flat():it.t==='poly'?it.poly:[[it.la,it.lo]]);
+  const v=st.regView;
+  if(v&&gx>=v.x&&gx<=v.x+v.w&&gy>=v.y&&gy<=v.y+v.h)PM.set(v,true);
+  else PM.fit(pts2,70,480);
   const txt=d<=0.5?'Telitalálat!':`${d<10?d.toFixed(1):Math.round(d)} km-re a ${it.t==='pt'&&it.r<4?'helytől':'célterülettől'}.`;
   feedback(cls,`<strong>${txt}</strong> ${pts} pont${st.hint?' (tippel)':''}`,it)}
 function answerChoice(v){
@@ -362,6 +419,7 @@ function lItems(){const reg=$('tp-lRegSel').value;return lTopic==='latv'?ITEMS.f
 function renderLearn(){
   if(!LM){LM=makeMap($('tp-lmap'),$('tp-lmapbox'),$('tp-lscale'));LM.onClick=(p,t)=>{const k=t&&t.closest&&t.closest('[data-key]');if(k)selectItem(k.dataset.key,false)}}
   const items=lItems(),hide=$('tp-hideChk').checked;clear(LM.gGeo);clear(LM.gLab);clear(LM.gPts);clear(LM.gAns);
+  LM.setBase(lTopic==='geo'&&items.includes(BYKEY[selKey])&&isReliefItem(BYKEY[selKey]));
   $('tp-lRegSel').disabled=lTopic!=='latv';
   if(lTopic==='latv'){
     for(const it of items){const x=px(it.lo),y=py(it.la);const c=el('circle',{cx:x,cy:y,'data-r':5,r:5,class:'pt'+(it.key===selKey?' sel':''),fill:rc(it.reg),'data-key':it.key},LM.gPts);
@@ -388,6 +446,7 @@ function renderList(){const q=$('tp-search').value.trim().toLowerCase(),items=lI
   $('tp-list').innerHTML=groups.filter(g=>g[1].length).map(([h,arr,col])=>`<h4>${esc(h)} · ${arr.length}</h4>`+arr.sort((a,b)=>a.name.localeCompare(b.name,'hu')).map(i=>`<button class="li${i.key===selKey?' sel':''}" type="button" data-key="${i.key}"><span class="sw" style="background:${col||`var(--geo-${({hegyseg:'h',taj:'t',csucs:'c',viz:'v',varos:'c2'})[i.cat]})`}"></span>${$('tp-hideChk').checked&&i.key!==selKey?'<span style="color:var(--muted)">• • •</span>':esc(i.name)}${i.kind==='latv'?`<span class="sub">${esc(i.sub.split(',')[0])}</span>`:''}</button>`).join('')).join('')||'<p class="note" style="padding:10px">Nincs találat.</p>';
   $('tp-list').querySelectorAll('.li').forEach(b=>b.onclick=()=>selectItem(b.dataset.key,true))}
 function selectItem(k,zoom){selKey=k;const it=BYKEY[k];
+  LM.setBase(isReliefItem(it));
   $('tp-infoCard').innerHTML=`<p class="lbl" style="margin:0 0 4px">${esc(it.kind==='latv'?RMAP[it.reg].nev:CATS[it.cat])}</p><h3>${esc(it.name)}</h3><p>${esc(it.kind==='latv'?it.sub:CAT1[it.cat])}</p>${it.kind==='latv'?`<p>${it.tags.map(t=>`<span class="tp-tag">${esc(t)}</span>`).join(' ')}</p>`:''}<p style="font-size:.84rem">${esc(hintFor(it).replace(/ Település:.*$/,''))}</p>`;
   clear(LM.gAns);drawTarget(LM.gAns,it);const [lx,ly]=itemLabelPos(it);label(LM.gAns,lx,ly,it.name,'tlabel',13,9,-9);
   LM.gPts.querySelectorAll('.pt').forEach(c=>c.classList.toggle('sel',c.dataset.key===k));
@@ -404,17 +463,38 @@ function setTab(t){$('tp-tabPlay').setAttribute('aria-selected',t==='play');$('t
 $('tp-tabPlay').onclick=()=>{st=null;setTab('play')};$('tp-tabLearn').onclick=()=>setTab('learn');
 syncSetup();
 const credit=$('tp-credit');
-credit.append('Alaptérkép: ');
-for(const [i,[url,text]] of [[CFG.forrasUrl,CFG.forras],[CFG.licencUrl,CFG.licenc]].entries()){
+credit.append('Térképforrások: ');
+for(const [i,[url,text]] of [['https://www.naturalearthdata.com/about/terms-of-use/','Vektoros vaktérkép: Natural Earth (közkincs)'],['https://www.openstreetmap.org/copyright','Tisza-tó: © OpenStreetMap közreműködők (ODbL)'],[CFG.forrasUrl,'Domborzat: '+CFG.forras],[CFG.licencUrl,CFG.licenc]].entries()){
   if(i)credit.append(' · ');
   const a=document.createElement('a');a.href=url;a.textContent=text;credit.append(a);
 }
 
 }
+let vectorLoad=null,renderRequest=0;
+function loadVector(){
+  if(window.TOPO_DOMBORZAT?.vec)return Promise.resolve();
+  if(!vectorLoad){
+    vectorLoad=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='topografia-domborzat.js?v=vektor-alap-1';
+      script.onload=()=>window.TOPO_DOMBORZAT?.vec?resolve():reject(new Error('Hiányzó vektortérkép'));
+      script.onerror=()=>{script.remove();reject(new Error('Nem tölthető be a vektortérkép'))};
+      document.head.appendChild(script);
+    }).catch(err=>{vectorLoad=null;throw err});
+  }
+  return vectorLoad;
+}
 function renderTopografia(){
-  const app=document.getElementById('app');
-  app.innerHTML='<div class="topo">'+TOPO_HTML+'</div>';
-  initTopo();
+  const app=document.getElementById('app'),request=++renderRequest,route=location.hash;
+  const isCurrent=()=>request===renderRequest&&location.hash===route;
+  const render=()=>{app.innerHTML='<div class="topo">'+TOPO_HTML+'</div>';initTopo()};
+  if(window.TOPO_DOMBORZAT?.vec){render();return}
+  app.innerHTML='<div class="topo"><div class="wrap topo-wrap"><p class="note" role="status">A vaktérkép betöltése…</p></div></div>';
+  loadVector().then(()=>{if(isCurrent())render()},()=>{
+    if(!isCurrent())return;
+    app.innerHTML='<div class="topo"><div class="wrap topo-wrap"><p class="note" role="status">A vaktérkép nem töltődött be.</p><button class="btn" type="button" id="tp-mapRetry">Újrapróbálom</button></div></div>';
+    app.querySelector('#tp-mapRetry').onclick=renderTopografia;
+  });
 }
 window.renderTopografia=renderTopografia;
 })();
