@@ -1,8 +1,7 @@
 /* ════════ TOPOGRÁFIA-GYAKORLÓ ════════
    MŰKÖDÉS: a #/topografia nézet (gyakorlás + tanulás).
    Adatok: LATV, REGIOK (adatok.js), TOPO_ELEMEK, TOPO_ALAPTERKEP (topografia-adatok.js).
-   Az alaptérkép a TOPO_ALAPTERKEP.tipus szerint 'kep' (vaktérkép-kép) vagy
-   'domborzat' (saját vektoros domborzati térkép, a topografia-domborzat.js-ből töltődik be igény szerint).
+   A domborzati vaktérkép fokhálózati kerete a TOPO_ALAPTERKEP adatai között van.
    Vetület: egyszerű négyzetes (x=(hossz-15,9)·cos47,2°·220, y=(49-szél)·220). */
 (function(){
 const TOPO_HTML=`<div class="wrap topo-wrap">
@@ -112,12 +111,13 @@ const TOPO_HTML=`<div class="wrap topo-wrap">
 function initTopo(){
 const LATV_=LATV.map(x=>({id:x.id,r:x.r,n:x.nev,t:x.tp,m:x.megye,k:x.kat||[],la:x.koord.lat,lo:x.koord.lng}));
 const REGIOK_=REGIOK.map(r=>({slug:r.slug,nev:r.nev,szin:r.szin}));
-const GEO=TOPO_ELEMEK, CFG=TOPO_ALAPTERKEP, BASE=CFG.tipus==='domborzat'?'A':'B';
-const D=window.TOPO_DOMBORZAT||{vec:{countries:{},rivers:[],lakes:[]},kep:'',keret:{x:0,y:0,w:1,h:1}};
-const VEC=D.vec, RELIEF={href:D.kep,box:D.keret}, SIMON={href:CFG.kep,box:CFG.keret};
+const GEO=TOPO_ELEMEK, CFG=TOPO_ALAPTERKEP;
 const K=220, CC=Math.cos(47.2*Math.PI/180), NS='http://www.w3.org/2000/svg';
 const px=lo=>(lo-15.9)*CC*K, py=la=>(49.0-la)*K, inv=(x,y)=>({lo:x/(CC*K)+15.9,la:49.0-y/K});
-const FULL={x:14,y:64,w:1060,h:1060/1.52};
+const {nyugat,kelet,eszak,del}=CFG.hatar;
+const R={x:px(nyugat),y:py(eszak),w:px(kelet)-px(nyugat),h:py(del)-py(eszak)};
+const W=Math.max(R.w,R.h*1.52);
+const FULL={x:R.x+(R.w-W)/2,y:R.y+(R.h-W/1.52)/2,w:W,h:W/1.52};
 const $=id=>document.getElementById(id);
 const RMAP=Object.fromEntries(REGIOK_.map(r=>[r.slug,r]));
 const CATS={hegyseg:'Hegységek, dombságok',taj:'Tájak, szigetek',csucs:'Csúcsok',viz:'Folyók, tavak',varos:'Főváros, megyeszékhelyek'};
@@ -169,19 +169,13 @@ const pathLL=(pts,close)=>'M'+pts.map(p=>f1(px(p[1]))+' '+f1(py(p[0]))).join('L'
 function makeMap(svg,box,scaleEl){
   const M={svg,box,view:{...FULL},raf:0,onClick:null,onZoom:null};
   M.gBase=el('g',{},svg);M.gGeo=el('g',{},svg);M.gLab=el('g',{},svg);M.gPts=el('g',{},svg);M.gAns=el('g',{},svg);
-  if(BASE==='A'){
-    el('image',{href:RELIEF.href,x:RELIEF.box.x,y:RELIEF.box.y,width:RELIEF.box.w,height:RELIEF.box.h,preserveAspectRatio:'none',class:'relief'},M.gBase);
-    const R=RELIEF.box;el('path',{d:`M${R.x} ${R.y}h${R.w}v${R.h}h${-R.w}Z`+VEC.countries.HU,class:'outside'},M.gBase);
-    for(const k in VEC.countries)if(k!=='HU')el('path',{d:VEC.countries[k],class:'nb'},M.gBase);
-    for(const r of VEC.rivers)el('path',{d:r.d,class:'riv','stroke-width':r.minor?0.8:r.w>2?2.8:1.2},M.gBase);
-    for(const l of VEC.lakes)el('path',{d:l.d,class:'lake'},M.gBase);
-    el('path',{d:pathLL([[47.243,18.53],[47.250,18.57],[47.242,18.62],[47.228,18.66],[47.212,18.68],[47.200,18.665],[47.203,18.62],[47.215,18.58],[47.228,18.54]],true),class:'lake'},M.gBase);
-    el('path',{d:VEC.countries.HU,class:'hu'},M.gBase);
-  }else{
-    el('rect',{x:SIMON.box.x-400,y:SIMON.box.y-400,width:SIMON.box.w+800,height:SIMON.box.h+800,fill:'var(--surface)'},M.gBase);
-    el('image',{href:SIMON.href,x:SIMON.box.x,y:SIMON.box.y,width:SIMON.box.w,height:SIMON.box.h,preserveAspectRatio:'none',class:'simon'},M.gBase);
-  }
-  [['AUSZTRIA',47.98,16.25],['SZLOVÁKIA',48.52,19.2],['UKRAJNA',48.45,22.95],['ROMÁNIA',47.0,22.7],['SZERBIA',45.82,19.75],['HORVÁTORSZÁG',45.72,17.35],['SZLOVÉNIA',46.52,16.08]].forEach(([t,la,lo])=>{const e=el('text',{x:px(lo),y:py(la),class:'ctry','data-fs':10},M.gBase);e.textContent=t});
+  el('image',{href:CFG.kep,x:R.x,y:R.y,width:R.w,height:R.h,preserveAspectRatio:'none',class:'relief'},M.gBase);
+  [['AUSZTRIA',47.98,16.12,'start'],['SZLOVÁKIA',48.52,19.2],['UKRAJNA',48.49,22.88,'end'],
+   ['ROMÁNIA',47.0,22.88,'end'],['SZERBIA',45.82,19.75],['HORVÁTORSZÁG',45.73,17.55],
+   ['SZLOVÉNIA',46.52,16.12,'start']].forEach(([t,la,lo,anchor='middle'])=>{
+    const e=el('text',{x:px(lo),y:py(la),class:'ctry','data-fs':10,style:`text-anchor:${anchor}`},M.gBase);
+    e.textContent=t;
+  });
   M.apply=()=>{const v=M.view;svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);const s=v.w/FULL.w;svg.style.setProperty('--s',s);
     if(scaleEl){const pxPerKm=box.clientWidth/v.w*K/110.57;const km=[5,10,20,25,50,100].find(k=>k*pxPerKm>60)||100;scaleEl.innerHTML=`<span style="display:inline-block;width:${Math.round(km*pxPerKm)}px;border-bottom:2px solid currentColor;border-left:1px solid;border-right:1px solid;height:6px;margin-right:6px;vertical-align:middle"></span>${km} km`}
     const u=v.w/Math.max(1,box.clientWidth), z=Math.min(1.35,Math.pow(FULL.w/v.w,0.12)), uz=u*z;
@@ -198,7 +192,11 @@ function makeMap(svg,box,scaleEl){
   M.fit=(lls,pad,minW)=>{if(!lls.length)return M.set(FULL,true);const xs=lls.map(p=>px(p[1])),ys=lls.map(p=>py(p[0]));let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
     let w=Math.max(x1-x0+2*pad,minW||200),h=Math.max(y1-y0+2*pad,(minW||200)/1.52);if(w/h<1.52)w=h*1.52;M.set({x:(x0+x1)/2-w/2,y:(y0+y1)/2-w/1.52/2,w},true)};
   M.zoomAt=(f,cx,cy)=>{const v=M.view;const nw=Math.max(70,Math.min(FULL.w*1.08,v.w*f));const k=nw/v.w;M.set({x:cx-(cx-v.x)*k,y:cy-(cy-v.y)*k,w:nw},false)};
-  const toSvg=(cx,cy)=>{const r=svg.getBoundingClientRect(),v=M.view;return {x:v.x+(cx-r.left)/r.width*v.w,y:v.y+(cy-r.top)/r.height*v.h}};
+  // Az SVG tényleges vetítése számol a képarányból eredő üres sávokkal is.
+  const toSvg=(cx,cy)=>{
+    const p=svg.createSVGPoint();p.x=cx;p.y=cy;
+    return p.matrixTransform(svg.getScreenCTM().inverse());
+  };
   M.toSvg=toSvg;
   // mutató: húzás, csippentés, kattintás
   const ptrs=new Map();let start=null,moved=false,pinch=null;
@@ -208,7 +206,7 @@ function makeMap(svg,box,scaleEl){
   svg.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);const f=pinch.d/d;const nw=Math.max(70,Math.min(FULL.w*1.08,pinch.v.w*f));const k=nw/pinch.v.w;M.set({x:pinch.c.x-(pinch.c.x-pinch.v.x)*k,y:pinch.c.y-(pinch.c.y-pinch.v.y)*k,w:nw});return}
     if(start&&ptrs.size===1){const dx=e.clientX-start.x,dy=e.clientY-start.y;if(!moved&&Math.hypot(dx,dy)>6){moved=true;box.classList.add('drag')}
-      if(moved){const r=svg.getBoundingClientRect();M.set({x:start.v.x-dx/r.width*start.v.w,y:start.v.y-dy/r.height*start.v.h,w:start.v.w})}}});
+      if(moved){const ctm=svg.getScreenCTM();M.set({x:start.v.x-dx/ctm.a,y:start.v.y-dy/ctm.d,w:start.v.w})}}});
   const end=e=>{if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;
     if(ptrs.size===0){box.classList.remove('drag');if(start&&!moved&&e.type==='pointerup'&&M.onClick){const p=toSvg(e.clientX,e.clientY);M.onClick(p,start.target)}start=null}};
   svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
@@ -405,16 +403,18 @@ function setTab(t){$('tp-tabPlay').setAttribute('aria-selected',t==='play');$('t
   if(t==='learn'){show('learn');renderLearn()}else{show(st&&!$('tp-play').hidden?'play':'setup');syncSetup()}}
 $('tp-tabPlay').onclick=()=>{st=null;setTab('play')};$('tp-tabLearn').onclick=()=>setTab('learn');
 syncSetup();
-$('tp-credit').textContent=CFG.forras||'';
+const credit=$('tp-credit');
+credit.append('Alaptérkép: ');
+for(const [i,[url,text]] of [[CFG.forrasUrl,CFG.forras],[CFG.licencUrl,CFG.licenc]].entries()){
+  if(i)credit.append(' · ');
+  const a=document.createElement('a');a.href=url;a.textContent=text;credit.append(a);
+}
 
 }
 function renderTopografia(){
   const app=document.getElementById('app');
-  const go=()=>{app.innerHTML='<div class="topo">'+TOPO_HTML+'</div>';initTopo();};
-  if(TOPO_ALAPTERKEP.tipus==='domborzat'&&!window.TOPO_DOMBORZAT){
-    app.innerHTML='<div class="topo"><div class="wrap topo-wrap"><p class="note">Térkép betöltése…</p></div></div>';
-    const sc=document.createElement('script');sc.src='topografia-domborzat.js';sc.onload=go;sc.onerror=()=>{TOPO_ALAPTERKEP.tipus='kep';go()};document.body.appendChild(sc);
-  }else go();
+  app.innerHTML='<div class="topo">'+TOPO_HTML+'</div>';
+  initTopo();
 }
 window.renderTopografia=renderTopografia;
 })();

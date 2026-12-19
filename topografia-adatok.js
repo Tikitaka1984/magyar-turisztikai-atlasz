@@ -7,13 +7,15 @@
  A folyók és tavak vonala a Natural Earth (közkincs) adataiból egyszerűsítve készült.
  Új elem felvételéhez elég egy sort hozzáadni a TOPO_ELEMEK tömbhöz. */
 
-/* Alaptérkép: tipus "kep" = vaktérkép-kép (kep, keret: a kép helye a vetületben);
-   tipus "domborzat" = saját domborzati térkép (topografia-domborzat.js, szabad felhasználású adatokból). */
+/* A Commons által megadott fokhálózati keret. A JPG csak háttér:
+   a pontok és a pontozás továbbra is az atlasz földrajzi koordinátáit használják. */
 const TOPO_ALAPTERKEP = {
-  tipus: "kep",
-  kep: "kepek/topografia-vakterkep.jpg",
-  keret: {x: -13.57, y: 37.78, w: 1104.36, h: 773.58},
-  forras: "Alaptérkép: „© Simon” jelzésű vaktérkép – felhasználási engedélye tisztázandó; szabad felhasználású tartalék: tipus \"domborzat\" (Mapzen Terrain Tiles – SRTM, EU-DEM © Copernicus; Natural Earth)."
+  kep: "kepek/topografia-wikimedia.jpg",
+  hatar: {nyugat: 16.00, kelet: 23.00, eszak: 48.75, del: 45.60},
+  forras: "Hungary relief location map – Uwe Dedering, Maoman (Wikimedia Commons)",
+  forrasUrl: "https://commons.wikimedia.org/wiki/File:Hungary_relief_location_map.jpg",
+  licenc: "CC BY-SA 3.0",
+  licencUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
 };
 
 const TOPO_ELEMEK = [

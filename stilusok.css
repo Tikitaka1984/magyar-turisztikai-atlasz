@@ -998,7 +998,7 @@ footer strong{color:var(--ink);font-family:'Fraunces',serif;font-weight:600}
 .topo .ctl button{width:36px;height:36px;border-radius:3px;border:1px solid var(--hair);background:var(--surface);color:var(--ink);font-size:18px;font-weight:600;cursor:pointer;box-shadow:var(--shadow);display:grid;place-items:center}
 .topo .scale{position:absolute;left:10px;bottom:10px;font-size:.7rem;color:var(--ink-2);background:color-mix(in srgb,var(--surface) 80%,transparent);padding:2px 6px;border-radius:2px;pointer-events:none}
 .topo .relief{filter:var(--relief-f)}
-.topo .simon{filter:var(--img-f);mix-blend-mode:var(--img-blend)}
+.topo #tp-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .topo .outside{fill:var(--outside);fill-opacity:.62;fill-rule:evenodd}
 .topo .nb{fill:none;stroke:var(--nb);stroke-width:.8;vector-effect:non-scaling-stroke}
 .topo .hu{fill:none;stroke:var(--border);stroke-width:1.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
