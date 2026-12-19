@@ -21,3 +21,9 @@
 - A kilenc kivágat a tananyag régióit követi. Nem jelölünk új régióhatárt. Csak a nevezetességek régiós „Hol van?” és „Mi ez?” módjában jelenik meg ez a stílus, domborzati kép nélkül.
 - A vízrajz és az országhatárok a meglévő Natural Earth vektoralapból származnak. A Tisza-tó részletes vízfelületét lásd a [külön forrásleírásban](FORRASOK-tisza-to.md).
 - A két választható helyi támpont az OpenStreetMap településközéppontja: [Poroszló](https://www.openstreetmap.org/node/476801252), [Kisköre](https://www.openstreetmap.org/node/286963674). © OpenStreetMap közreműködők, [ODbL](https://www.openstreetmap.org/copyright). A támpont nem helyettesíti a nevezetesség saját koordinátáját.
+
+## Megyehatárok a régiós nevezetességtérképeken
+
+- Forrás: [Eurostat/GISCO, NUTS 2024](https://ec.europa.eu/eurostat/en/web/gisco/geodata/statistical-units/territorial-units-statistics), [NUTS 3, 1:1 000 000, WGS84 GeoJSON](https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_RG_01M_2024_4326_LEVL_3.geojson). A magyar NUTS 3 egységek: a 19 megye és Budapest (HU110).
+- © EuroGeographics az igazgatási határok tekintetében. Kizárólag nem kereskedelmi felhasználásra, a [GISCO felhasználási feltételei](https://ec.europa.eu/eurostat/en/web/gisco/geodata/statistical-units) szerint.
+- A 20 magyar egység 41 szomszédpárjának közös élei egyetlen vonalrétegben jelennek meg; a vetítés és a vonalegyszerűsítés az atlaszhoz igazodik. Nem új régióhatárok, az országhatár és a pontozási adatok nem változnak.

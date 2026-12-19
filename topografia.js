@@ -67,6 +67,7 @@ const TOPO_HTML=`<div class="wrap topo-wrap">
    <div class="ctl"><button type="button" class="zin" aria-label="Nagyítás">+</button><button type="button" class="zout" aria-label="Kicsinyítés">&minus;</button><button type="button" class="zfit" aria-label="Teljes ország"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
    <div class="scale" id="tp-scale"></div>
   </div>
+  <p id="tp-countyKey" class="county-key" hidden><span><i aria-hidden="true"></i>Megyehatár (Budapest határával)</span> <a href="https://ec.europa.eu/eurostat/en/web/gisco/geodata/statistical-units">© EuroGeographics az igazgatási határok tekintetében</a></p>
   </div>
   <p id="tp-mapResult" class="map-result" hidden></p>
   <div id="tp-choices" class="choices" hidden></div>
@@ -119,6 +120,7 @@ const LATV_=LATV.map(x=>({id:x.id,r:x.r,n:x.nev,t:x.tp,m:x.megye,k:x.kat||[],la:
 const REGIOK_=REGIOK.map(r=>({slug:r.slug,nev:r.nev,szin:r.szin}));
 const GEO=TOPO_ELEMEK, CFG=TOPO_ALAPTERKEP;
 const VEC=window.TOPO_DOMBORZAT.vec;
+const countyPath=typeof TOPO_MEGYEHATAROK==='string'?TOPO_MEGYEHATAROK:'';
 const RELIEF_CATS=new Set(['hegyseg','taj','csucs']);
 const isReliefItem=it=>it?.kind==='geo'&&RELIEF_CATS.has(it.cat);
 const K=220, CC=Math.cos(47.2*Math.PI/180), NS='http://www.w3.org/2000/svg';
@@ -231,6 +233,13 @@ function makeMap(svg,box,scaleEl,tools=box){
     }
     for(const l of VEC.lakes)if(l.n!=='Lake Tisza')el('path',{d:l.d,class:'lake'},graphic);
     el('path',{d:TOPO_TISZA_VIZ.map(r=>pathLL(r,true)).join(''),class:'lake','fill-rule':'evenodd'},graphic);
+    if(M.region&&countyPath){
+      // Csak Magyarország belső határai; a különböző felbontású országhatár mentén ne lógjon át.
+      const clipId=svg.id+'-county-clip';
+      const clip=el('clipPath',{id:clipId},el('defs',{},graphic));
+      el('path',{d:VEC.countries.HU},clip);
+      el('path',{d:countyPath,class:'county-border','clip-path':`url(#${clipId})`,'aria-hidden':'true'},graphic);
+    }
     el('path',{d:VEC.countries.HU,class:'hu'},graphic);
   };
   M.setBase();
@@ -410,7 +419,8 @@ function start(fromMist){
   $('tp-mapframe').classList.toggle('atlas',!!regView);
   $('tp-maptools').querySelector('.north').hidden=!regView;
   PM.setRegion(reg);
-  map.setAttribute('aria-label',regView?`${RMAP[reg].nev} térképkivágata`:'Magyarország térképe');
+  $('tp-countyKey').hidden=!regView||!countyPath;
+  map.setAttribute('aria-label',regView?`${RMAP[reg].nev} térképkivágata${countyPath?', megyehatárokkal':''}`:'Magyarország térképe');
   const fit=$('tp-maptools').querySelector('.zfit');
   fit.setAttribute('aria-label',regView?'Vissza a régió térképéhez':'Teljes ország');
   fit.title=fit.getAttribute('aria-label');

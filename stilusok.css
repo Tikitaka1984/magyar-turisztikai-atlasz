@@ -1123,3 +1123,18 @@ footer strong{color:var(--ink);font-family:'Fraunces',serif;font-weight:600}
   nav:has(#navTopo.active) .tema-valto{position:absolute;top:3px;right:10px;margin:0}
 }
 .topo .map-result{margin:8px 0 0;padding-left:9px;border-left:3px solid var(--target);font-size:.92rem;font-weight:650;overflow-wrap:anywhere}
+
+/* Belső közigazgatási határ, nem turisztikai régióhatár. */
+.topo .atlas{--county-line:#6f604f}
+[data-tema="sotet"] .topo .atlas{--county-line:#c2b5a2}
+.topo .county-border{
+  fill:none;stroke:var(--county-line);stroke-width:1.15;opacity:.87;stroke-dasharray:3.3 2.8;
+  stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none;
+}
+.topo .county-key{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 14px;
+  margin:5px 0 0;color:var(--muted);font-size:.72rem;line-height:1.45;
+}
+.topo .county-key span{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2)}
+.topo .county-key i{width:20px;border-top:1.5px dashed var(--county-line)}
+.topo .county-key a{color:inherit;text-underline-offset:2px}
