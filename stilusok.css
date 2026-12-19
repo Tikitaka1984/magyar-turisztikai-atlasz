@@ -1118,3 +1118,8 @@ footer strong{color:var(--ink);font-family:'Fraunces',serif;font-weight:600}
   nav:has(#navTopo.active) .nav-link{padding-inline:6px;letter-spacing:.045em}
   nav:has(#navTopo.active) .language-switch{margin-left:0}
 }
+@media(max-width:380px){
+  nav:has(#navTopo.active) .nav-logo{min-height:34px;padding-right:44px}
+  nav:has(#navTopo.active) .tema-valto{position:absolute;top:3px;right:10px;margin:0}
+}
+.topo .map-result{margin:8px 0 0;padding-left:9px;border-left:3px solid var(--target);font-size:.92rem;font-weight:650;overflow-wrap:anywhere}

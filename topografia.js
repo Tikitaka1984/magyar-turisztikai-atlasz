@@ -68,6 +68,7 @@ const TOPO_HTML=`<div class="wrap topo-wrap">
    <div class="scale" id="tp-scale"></div>
   </div>
   </div>
+  <p id="tp-mapResult" class="map-result" hidden></p>
   <div id="tp-choices" class="choices" hidden></div>
   <div id="tp-fb" class="fb" hidden></div>
   <div class="foot"><button class="btn ghost" id="tp-quitBtn" type="button">Kilépés</button><button class="btn" id="tp-nextBtn" type="button" hidden>Következő</button></div>
@@ -340,7 +341,6 @@ function layoutReferences(M,u){
   const avoid=(x,y)=>used.push({x:x-10*u,y:y-10*u,width:20*u,height:20*u});
   if(M.refTarget&&(M.gPts.childElementCount||M.gAns.childElementCount))avoid(M.refTarget.x,M.refTarget.y);
   for(const c of M.gAns.querySelectorAll('.guess'))avoid(+c.getAttribute('cx'),+c.getAttribute('cy'));
-  for(const t of M.gAns.querySelectorAll('.tlabel'))used.push(t.getBBox());
   for(const ref of M.gRefs.children){
     const water=ref.tagName==='text';
     const t=water?ref:ref.lastElementChild;
@@ -421,6 +421,7 @@ function start(fromMist){
   round();$('tp-play').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})}
 function round(){
   const it=st.items[st.i];st.ans=false;st.hint=false;
+  $('tp-mapResult').hidden=true;$('tp-mapResult').textContent='';
   PM.setBase(isReliefItem(it));
   clear(PM.gPts);clear(PM.gAns);regionalReferences(PM,st.reg,it,mode==='hol'&&$('tp-refChk').checked);$('tp-fb').hidden=true;$('tp-nextBtn').hidden=true;$('tp-hintBox').hidden=true;
   [...$('tp-dots').children].forEach((d,k)=>{d.className=k<st.res.length?st.res[k].cls:k===st.i?'now':''});
@@ -462,7 +463,7 @@ function answerHol(la,lo){
   clear(PM.gAns);drawTarget(PM.gAns,it);const gx=px(lo),gy=py(la);
   if(d>0.5){const tx=px(q[1]),ty=py(q[0]);el('line',{x1:gx,y1:gy,x2:tx,y2:ty,class:'gline'},PM.gAns)}
   el('circle',{cx:gx,cy:gy,'data-r':6,r:6,class:'guess'},PM.gAns);
-  const [lx,ly]=itemLabelPos(it);label(PM.gAns,lx,ly,it.name,'tlabel',13,9,-9);
+  showMapAnswer(it);
   const pts2=[[la,lo]].concat(it.t==='line'?it.paths.flat():it.t==='poly'?it.poly:[[it.la,it.lo]]);
   const v=st.regView;
   if(v&&gx>=v.x&&gx<=v.x+v.w&&gy>=v.y&&gy<=v.y+v.h)PM.set(v,true);
@@ -473,8 +474,18 @@ function answerChoice(v){
   if(st.ans)return;const it=st.items[st.i];st.ans=true;const good=mode==='mi'?it.key:it.reg;const ok=v===good;
   st.res.push({it,ok,v,cls:ok?'ok':'bad'});ok?mistDel(it.key):mistAdd(it.key);
   $('tp-choices').querySelectorAll('.choice').forEach(b=>{b.disabled=true;if(b.dataset.v===good)b.classList.add('ok');else if(b.dataset.v===v)b.classList.add('bad')});
-  clear(PM.gAns);const [lx,ly]=itemLabelPos(it);label(PM.gAns,lx,ly,it.name,'tlabel',13,9,-9);
+  clear(PM.gAns);showMapAnswer(it);
   feedback(ok?'ok':'bad',`<strong>${ok?'Helyes!':'Nem ez.'}</strong> ${mode==='mi'?esc(it.name):esc(RMAP[it.reg].nev)}`,it)}
+function showMapAnswer(it){
+  if(st.regView){
+    // A keskeny térkép szélén sem vágjuk le a nevet. Csak válaszadás után látszik.
+    $('tp-mapResult').textContent=it.name;
+    $('tp-mapResult').hidden=false;
+  }else{
+    const [lx,ly]=itemLabelPos(it);
+    label(PM.gAns,lx,ly,it.name,'tlabel',13,9,-9);
+  }
+}
 function feedback(cls,html,it){
   PM.apply();
   const extra=it.kind==='latv'?`<br><span style="color:var(--ink-2);font-size:.9rem">${esc(it.sub)} · ${esc(RMAP[it.reg].nev)}</span>`:`<br><span style="color:var(--ink-2);font-size:.9rem">${esc(it.sub)}</span>`;
