@@ -95,6 +95,12 @@ function updateChrome(lang,path){
   document.querySelector('.language-switch').setAttribute('aria-label',lang==='en'?'Language selection':'Nyelvválasztás');
   const theme=document.getElementById('temaValto');theme.setAttribute('aria-label',lang==='en'?ui('theme'):'Világos és sötét téma váltása');theme.title=lang==='en'?'Switch theme':'Téma váltása';
   const footer=document.querySelector('footer');if(lang==='en')footer.innerHTML=`<strong>Hungarian Tourism Atlas</strong> — free educational material for Grade 13 Tourism Technician students.<br>${ui('footerContent')}<br>${ui('footerSources')}<br>${ui('footerCopyright')}`;else footer.innerHTML='<strong>Magyar Turisztikai Atlasz</strong> — ingyenes tananyag a 13. évfolyamos turisztikai technikus képzéshez.<br>Tartalom: turisztikai tankönyvi tényadatok alapján, saját oktatási célú megfogalmazásban.<br>Térkép: <strong>OpenStreetMap</strong> · Képek: <strong>Wikimedia / Wikipédia</strong>, képenkénti licencfeltételek szerint.<br>© 2026 — oktatási célú, nonprofit projekt.';
+  if(typeof TOPO_MEGYEHATAROK==='string'&&TOPO_MEGYEHATAROK){
+    const credit=document.createElement('a');
+    credit.href='https://ec.europa.eu/eurostat/en/web/gisco/geodata/statistical-units';
+    credit.textContent=lang==='en'?'© EuroGeographics for the administrative boundaries':'© EuroGeographics az igazgatási határok tekintetében';
+    footer.append(document.createElement('br'),credit);
+  }
   document.querySelector('#modal .modal-close button').setAttribute('aria-label',lang==='en'?ui('closeModal'):'Modális ablak bezárása');
 }
 function normalizaltKeresoszoveg(ertek){return String(ertek||'').toLowerCase().trim().normalize('NFD').replace(/[̀-ͯ]/g,'')}
