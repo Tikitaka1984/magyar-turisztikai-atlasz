@@ -151,7 +151,8 @@ function regionView(reg){
   // A két tóvidéknél a teljes névadó tó is legyen a kivágatban.
   if(reg==='balaton'||reg==='tisza-to'){
     const lake=GEO.find(g=>g.id===reg&&g.t==='poly');
-    if(lake)pts.push(...lake.poly);
+    if(reg==='tisza-to')pts.push(...TOPO_TISZA_VIZ.flat());
+    else if(lake)pts.push(...lake.poly);
   }
   const xs=pts.map(([,lo])=>px(lo)),ys=pts.map(([la])=>py(la));
   const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
@@ -192,6 +193,7 @@ function makeMap(svg,box,scaleEl){
   const M={svg,box,view:{...FULL},raf:0,onClick:null,onZoom:null};
   M.gBase=el('g',{},svg);M.gGeo=el('g',{},svg);M.gLab=el('g',{},svg);M.gPts=el('g',{},svg);M.gAns=el('g',{},svg);
   el('image',{href:CFG.kep,x:R.x,y:R.y,width:R.w,height:R.h,preserveAspectRatio:'none',class:'relief'},M.gBase);
+  M.gWater=el('g',{},svg);
   [['AUSZTRIA',47.98,16.12,'start'],['SZLOVÁKIA',48.52,19.2],['UKRAJNA',48.49,22.88,'end'],
    ['ROMÁNIA',47.0,22.88,'end'],['SZERBIA',45.82,19.75],['HORVÁTORSZÁG',45.73,17.55],
    ['SZLOVÉNIA',46.52,16.12,'start']].forEach(([t,la,lo,anchor='middle'])=>{
@@ -293,6 +295,11 @@ function start(fromMist){
   const reg=(!fromMist&&topic==='latv'&&mode!=='regio')?$('tp-regSel').value:'';
   const regView=reg?regionView(reg):null;
   st={items,i:0,res:[],mist:!!fromMist,ans:false,hint:false,poolAll:fromMist?ITEMS:pool(),regView};
+  clear(PM.gWater);
+  if(reg==='tisza-to'){
+    el('path',{d:TOPO_TISZA_VIZ.map(r=>pathLL(r,true)).join(''),class:'lake',
+      'fill-rule':'evenodd','aria-hidden':'true','pointer-events':'none'},PM.gWater);
+  }
   const scope=$('tp-mapScope'),map=$('tp-map');
   scope.hidden=!regView;
   scope.textContent=regView?`Térképkivágat: ${RMAP[reg].nev}`:'';
@@ -439,7 +446,7 @@ $('tp-tabPlay').onclick=()=>{st=null;setTab('play')};$('tp-tabLearn').onclick=()
 syncSetup();
 const credit=$('tp-credit');
 credit.append('Alaptérkép: ');
-for(const [i,[url,text]] of [[CFG.forrasUrl,CFG.forras],[CFG.licencUrl,CFG.licenc]].entries()){
+for(const [i,[url,text]] of [[CFG.forrasUrl,CFG.forras],[CFG.licencUrl,CFG.licenc],['https://www.openstreetmap.org/copyright','Tisza-tó vízrajz: © OpenStreetMap közreműködők (ODbL)']].entries()){
   if(i)credit.append(' · ');
   const a=document.createElement('a');a.href=url;a.textContent=text;credit.append(a);
 }
